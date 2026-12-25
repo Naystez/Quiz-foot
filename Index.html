@@ -1,0 +1,1460 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f5fa"><title>Foot Club — Quiz</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101422;color:white;font:16px Arial,sans-serif;--lime:#d1ff44;--light:#b0b9cf;--card:#1c2336}button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid #343e56;border-radius:13px;padding:14px;font-weight:bold;cursor:pointer}button:active{transform:scale(.976)}button:hover{border-color:var(--lime)}button:focus-visible{outline:3px solid #68caff}svg{vertical-align:middle}header,main{max-width:980px;margin:auto;padding:0 24px}header,nav,.row,.logo,.line{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{height:88px}nav button,.logo{background:none;border:none;color:var(--light);font-size:15px}nav .active{color:var(--lime)}.logo,h1,h2{font-weight:1000;letter-spacing:-1px;margin:0}.logo{padding:0;font-size:23px;font-style:italic;color:white;gap:7px}.logo b{color:var(--lime)}#user{padding:9px 13px;font-size:14px;max-width:36%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}main{padding-bottom:105px}h1{font-size:clamp(34px,5vw,56px);line-height:1.04}h2{font-size:25px}p,small{color:var(--light);line-height:1.5}small{font-size:14px;font-weight:500}.hero{background:var(--lime);color:#111624;padding:36px;border-radius:25px;position:relative;overflow:hidden;isolation:isolate}.hero svg{position:absolute;height:135%;right:0;top:-16%;z-index:-1}.hero h1{font-style:italic;letter-spacing:-2px;margin:12px 0 6px}.hero p{color:#273315;margin:0 0 23px}.tag{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.primary,.dark{padding:16px 23px;background:var(--lime);color:#101422;border:none}.dark{background:#101422;color:white}.dark:hover,.primary:hover{filter:brightness(.91)}.section{margin:32px 0 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{text-align:left;padding:21px;border-radius:19px;background:linear-gradient(125deg,color-mix(in srgb,var(--c) 11%,#1b2133),#1b2133 83%);position:relative}.tile strong{display:block;font-size:19px;letter-spacing:-.6px;margin:17px 0 5px}.tile .arrow{color:var(--light);font-size:21px}.bar{height:5px;border-radius:5px;background:#394157;overflow:hidden;margin-top:16px}.bar i{display:block;background:var(--c,var(--lime));height:100%}.box{padding:24px;background:var(--card);border-radius:20px;margin-top:18px}.wrap{max-width:640px;margin:auto}.quiz h2{margin:24px 0;line-height:1.25}.answer{display:flex;align-items:center;gap:14px;width:100%;margin:10px 0;text-align:left;min-height:64px}.answer span,.avatar{display:grid;place-items:center;border-radius:9px;background:#333d55;height:33px;width:33px;flex-shrink:0}.answer:disabled{cursor:default;border-color:#343e56;opacity:.65}.answer.good,.answer.bad{opacity:1;border-color:#5bf0ab;background:#153b35}.answer.bad{border-color:#ff8596;background:#482435}.accent,.good b{color:var(--lime)}.full,input,select{width:100%;margin-top:12px}input{cursor:text;background:#121828}form button{margin-top:14px}.rank{padding:16px;border-radius:14px;background:var(--card);margin-top:9px}.rank:first-child{color:#ffdc68}.rank.me{outline:1px solid var(--lime)}.center{text-align:center}.ghost{padding:11px 0;background:none;color:var(--light);border:none}.score{font-size:68px;font-weight:1000;letter-spacing:-4px;color:var(--lime);margin:18px}.note{font-size:14px}.error{color:#ffa5a5}#status{max-width:640px;margin:0 auto 12px;color:#ffd47c}#status:empty{display:none}summary{cursor:pointer}details p{font-size:15px}.rank strong{overflow-wrap:anywhere}.rank>b{white-space:nowrap}
+@media(max-width:740px){header,main{padding-left:16px;padding-right:16px}header{height:72px}.logo{font-size:19px}nav{position:fixed;bottom:0;left:0;right:0;z-index:5;justify-content:space-evenly;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:#171d2ffa;border-top:1px solid #31394d}nav button{font-size:12px;padding:6px 11px}nav svg{display:block;margin:0 auto 5px}.grid{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px 12px}.tile strong{font-size:16px;margin-top:12px}.tile small{font-size:12px}.hero{padding:24px 18px}.hero svg{height:95%;right:-21px;top:3%}.hero h1{max-width:60%;font-size:36px}.hero p{font-size:14px;max-width:58%;margin-bottom:16px}.section{margin:24px 0 14px}h2{font-size:22px}.box{padding:18px}.dark{padding:14px 17px}.tile svg{width:42px;height:42px}.quiz{padding-top:6px}#feedback{scroll-margin-bottom:105px}}
+@media(max-width:390px){.hero svg{right:-41px;height:88%}.hero h1{font-size:31px}.tile strong{font-size:15px}.logo{font-size:17px}}
+
+.switch{display:flex;padding:5px;border-radius:16px;background:#1c2336;margin-top:18px}.switch button{flex:1;padding:12px 0;border:none;font-size:14px;color:var(--light)}.switch .on{background:var(--lime);color:#101422}.fm .tile small:last-child{display:block;margin-top:6px}.challenge{text-align:left;line-height:1.35}.challenge>small{white-space:nowrap}.play h2{line-height:1.25}.play input{min-width:0;margin:0}.play .line{gap:7px}.play .primary{padding:15px}.play .ghost{font-size:14px}#notice{scroll-margin-bottom:105px}#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:15px}.slot{padding:12px 8px;background:var(--card);border-radius:10px;font-size:14px;overflow-wrap:anywhere}.slot b{display:inline-block;width:19px;color:var(--light)}.fm .tile strong{overflow-wrap:anywhere}.fm .tile:last-child{grid-column:span 2}@media(max-width:740px){.fm .tile small{font-size:12px}.fm .tile{padding:12px}.fm .tile strong{margin:8px 0 4px}.fm .bar{margin-top:9px}.hero{padding-block:18px}.fm .tile:last-child strong{font-size:18px}}
+body{background:#f5f5fa;color:#191732;--card:#fff;--light:#69687e;--lime:#6145dd;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header,main{max-width:1000px}header{height:84px}button,input,select{border-color:#e4e3ef}button{transition:transform .18s,box-shadow .18s}button:hover{box-shadow:0 4px 14px #52439716}.logo{color:#191732;letter-spacing:-1.3px}.logo svg path:first-child{fill:#6748ec}.logo svg path+path{fill:#fff}nav{background:white;border:1px solid #e6e5f1;border-radius:20px;padding:4px}nav button{font-size:14px;padding:11px 16px}nav .active{background:#efebff}#user{border-radius:24px;padding:11px 16px}#user .accent{color:#14a67b}.hero{background:linear-gradient(112deg,#302080,#613ddd 64%,#8d71ff);color:white;padding:38px 42px;border-radius:30px;box-shadow:0 12px 30px #43379320}.hero>svg{height:125%;top:-12%;right:3%;filter:drop-shadow(3px 14px 0 #1d106322)}.hero:before{content:"";position:absolute;inset:-70% -15% -50% 58%;border:2px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 35px #ffffff0f,0 0 0 75px #ffffff0c,0 0 0 115px #ffffff09;z-index:-2}.hero .tag{font-size:11px;color:#ceff94;letter-spacing:1.9px;display:flex;align-items:center;gap:8px}.hero h1{font-size:clamp(38px,5.3vw,60px);font-style:normal;letter-spacing:-2.8px;margin:16px 0 10px}.hero p{color:#e8e4ff;margin-bottom:25px}.hero .dark{background:#cbff83;color:#1c2330;border-radius:15px}.dark,.primary{font-weight:750}.primary{color:white;background:#6446ea}.section{margin:28px 0 16px}.box,.tile,.rank,.challenge{border:1px solid #e9e7f1;box-shadow:0 4px 10px #22176304}.tile{background:white;border-radius:20px}.tile svg{color:#372a68;background:color-mix(in srgb,var(--c) 22%,white);padding:10px;border-radius:15px;stroke:color-mix(in srgb,var(--c) 62%,#21153a);width:52px;height:52px}.tile .arrow{color:#74708b}.tile strong{margin-top:13px}.bar{background:#eeedf6;height:6px;margin-top:12px}.switch{background:#e8e7f1;padding:4px;margin:0 0 16px;max-width:420px}.switch .on{background:white;color:#5133d1;box-shadow:0 2px 6px #201d5011}.switch button{padding:10px 0}.fm .tile:last-child{grid-column:auto}.mstat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 30px}.mstat button{display:flex;align-items:center;gap:14px;text-align:left;background:white;border-radius:18px;padding:17px;font-size:17px}.mstat svg{padding:9px;width:44px;height:44px;background:#eeeaff;color:#694bdd;border-radius:14px;flex-shrink:0}.mstat button+button svg{background:#fff1d3;color:#b37108}.mstat small{display:block;font-size:13px;margin-bottom:2px}.mstat b{margin-left:auto;color:#8883a0}.answer span,.avatar,.chip{background:#f1edff;color:#6045d2}.answer.good{background:#e2faee;color:#086b45;border-color:#38ae83}.answer.bad,.miss{background:#fff0ee;color:#a73339}.error{color:#c63144}.rank:first-child{color:#936005}input{background:#f8f8fc;cursor:text}input:focus{outline:2px solid #785aff}#status{color:#b4481e}.slot{border:1px solid #e5e3ef}.chip{padding:7px 11px;border-radius:12px;font-size:14px;white-space:nowrap}.track{display:flex;gap:4px;margin:10px 0 24px}.track i{height:6px;background:#deddeb;border-radius:8px;flex:1}.track .now{background:#6848ef}.track .win{background:#2abe8c}.track .lost{background:#f58484}.track .part{background:#eab64d}.match h2{margin-top:20px;line-height:1.24;font-size:clamp(22px,3vw,29px);letter-spacing:-.8px}.match input{margin:0;min-width:0}.match .line{gap:8px}.match .primary{padding:16px 20px}#mixInfo{font-size:14px;color:#656179;margin:16px 0 6px}#chips{display:flex;gap:6px;flex-wrap:wrap}.resolution{border-radius:16px;padding:17px;line-height:1.55}.resolution:not(.miss){background:#e8fbf2;color:#116145}.resolution div,.resolution details,.review{margin-top:10px}.resolution p{color:inherit;margin:7px 0 0}.review,summary{line-height:1.5}.score small{letter-spacing:0;font-size:22px}body.playing nav,body.playing #user{display:none}body.playing header{justify-content:center;height:64px}body.playing main{padding-bottom:40px}#recap{scroll-margin-bottom:30px}.match .tag{line-height:1.5}.rank.me{outline-color:#8670f3}.challenge>span{line-height:1.5}
+@media(max-width:740px){nav{border-radius:20px 20px 0 0;padding:7px 0 calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 25px #2217550a}nav button{font-size:12px;padding:6px 15px}header{height:70px}.hero{padding:23px 19px;border-radius:23px}.hero>svg{right:-26px;height:auto;width:64%;top:50%;transform:translateY(-50%)}.hero h1{font-size:clamp(32px,8.7vw,46px);margin:14px 0 7px;letter-spacing:-1.7px;max-width:64%}.hero p{max-width:60%;font-size:13px;margin-bottom:20px}.hero .dark{font-size:14px;padding:14px 16px}.hero .tag{font-size:10px;letter-spacing:1.3px}.mstat{gap:9px;margin:13px 0 25px}.mstat button{padding:13px 10px;font-size:14px;gap:8px;border-radius:16px}.mstat small{font-size:12px}.mstat svg{width:35px;height:35px;padding:7px;border-radius:11px}.mstat b{display:none}.fm .tile,.tile{padding:15px 13px}.tile svg{width:42px;height:42px;padding:8px;border-radius:12px}.fm .tile:last-child{grid-column:span 2}.switch{margin-bottom:12px;max-width:none}.section{margin:22px 0 14px}.match .box{padding:18px 15px}.match p{font-size:15px}.track{gap:3px;margin-bottom:16px}.match .primary{padding:15px}.match .tag{font-size:11px}.match .row{font-size:14px}.match .chip{font-size:13px}.match .line input{padding:14px 10px}}
+@media(max-width:365px){.hero>svg{right:-30px;width:62%}.mstat button{padding:10px 7px}.mstat svg{width:29px;height:29px}.tile strong{font-size:14px}.match .row{font-size:13px}}
+.switch button:not(.on){background:transparent}.match .line .primary{margin:0}.hero>svg{right:0}.match .tag{max-width:85%}#mixInfo:empty{margin:0} @media(max-width:740px){.hero>svg{right:-26px}}.seriesGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.seriesCard{display:grid;gap:7px;place-items:center;padding:16px 2px;border-radius:16px}.seriesCard b{font-size:23px;letter-spacing:-1px}.seriesCard span{font-size:13px;color:var(--light)}.seriesCard.current{background:#6546ee;color:white;border-color:#6546ee}.seriesCard.current span{color:white}.resolution ol{padding-left:22px}.match .tag{font-size:11px}@media(max-width:500px){.seriesGrid{gap:6px}.seriesCard{padding:11px 1px}.seriesCard b{font-size:20px}.seriesCard span{font-size:11px}.hero .tag{letter-spacing:.7px;font-size:9px}.hero .dark{font-size:13px;padding:13px}.match .row b{font-size:13px}}@media(max-width:360px){.seriesCard span{font-size:10px}.match .row b{font-size:11px}.match .ghost{font-size:12px}}</style>
+<header><button class="logo" onclick="go(0)"><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#d1ff44" d="M1 2h30v17Q30 28 16 35Q2 28 1 19Z"/><path fill="#101422" d="M10 8h16l-2 5h-9l-1 3h8l-2 5h-8l-2 5-5-4Z"/></svg><span>FOOT<b>CLUB</b></span></button><nav id="nav"></nav><button id="user" onclick="go(2)"></button></header>
+<main><div id="status" role="status"></div><div id="app"></div></main>
+<script>
+// Remplacer null par l’objet de configuration de l’application Web Firebase.
+const firebaseConfig = null;
+const names=['Buteurs & records','Ligue des champions','Coupe du monde','Les Bleus','Clubs & stades','Ballon d’or'];
+const bank=`Parmi ces joueurs, qui s’est le plus approché des 300 buts en première division en Angleterre, Espagne, Italie, Allemagne et France réunies, avant juillet 2024 ?|Alan Shearer|Wayne Rooney|Lionel Messi|Cristiano Ronaldo|Shearer a inscrit 283 buts en Angleterre, dont 23 avant la création de la Premier League et 260 ensuite.
+Qui a marqué 312 buts en Bundesliga entre 2010 et 2022 ?|Robert Lewandowski|Gerd Müller|Marco Reus|Miroslav Klose|Le Polonais a marqué pour Dortmund puis le Bayern.
+Qui a inscrit 50 buts en Liga en 2011-2012 ?|Lionel Messi|Cristiano Ronaldo|Karim Benzema|David Villa|Messi a réalisé cette saison record avec le Barça.
+Quel Norvégien a marqué 36 buts en Premier League en 2022-2023 ?|Erling Haaland|Martin Ødegaard|Ole Gunnar Solskjær|Alexander Sørloth|C’était sa première saison à Manchester City.
+Quel buteur a fêté ses buts avec un masque de Spider-Man à Saint-Étienne ?|Pierre-Emerick Aubameyang|Bafétimbi Gomis|Dimitri Payet|Loïc Perrin|Aubameyang a aussi repris ce geste à Dortmund.
+Qui a marqué de la main face à l’Angleterre en 1986 ?|Diego Maradona|Pelé|Gabriel Batistuta|Mario Kempes|Maradona a ensuite inscrit un deuxième but après un long slalom.
+Quel Français a fini meilleur buteur de Premier League quatre fois avec Arsenal ?|Thierry Henry|Nicolas Anelka|Olivier Giroud|Robert Pirès|Henry a remporté le Soulier d’or anglais en 2002, 2004, 2005 et 2006.
+Qui a marqué un retourné spectaculaire contre la Juventus en avril 2018 avec le Real ?|Cristiano Ronaldo|Gareth Bale|Marcelo|Isco|Le public de Turin a applaudi son geste.
+Quel attaquant uruguayen a marqué 40 buts en Liga en 2015-2016 ?|Luis Suárez|Edinson Cavani|Diego Forlán|Darwin Núñez|Au Barça, il formait la MSN avec Messi et Neymar.
+Quel Suédois a inscrit un retourné de très loin contre l’Angleterre en 2012 ?|Zlatan Ibrahimović|Henrik Larsson|Freddie Ljungberg|Alexander Isak|C’était son quatrième but du match.
+
+Fin 2023, qui dominait le classement historique des buteurs en Ligue des champions ?|Cristiano Ronaldo|Lionel Messi|Robert Lewandowski|Karim Benzema|Le Portugais comptait 140 buts hors qualifications.
+Qui était deuxième de ce classement fin 2023 avec 129 buts ?|Lionel Messi|Raúl|Karim Benzema|Thierry Henry|Messi a marqué avec Barcelone et Paris.
+Quel Français a atteint 90 buts en Ligue des champions en 2023 ?|Karim Benzema|Kylian Mbappé|Antoine Griezmann|Olivier Giroud|Il a marqué avec Lyon puis le Real Madrid.
+Quel club français a gagné la finale en 1993 ?|Marseille|Paris|Monaco|Lyon|Basile Boli a marqué de la tête face au Milan AC.
+Quel club a remporté sa 15ᵉ C1 en 2024 ?|Real Madrid|Liverpool|Milan AC|Bayern Munich|Le Real a battu Dortmund 2-0 à Wembley.
+Qui a remonté trois buts de retard en finale en 2005 ?|Liverpool|Chelsea|Arsenal|Manchester United|Les Reds ont égalisé à 3-3 face à Milan puis gagné aux tirs au but.
+Qui a marqué le seul but de la finale 2023 pour Manchester City ?|Rodri|Erling Haaland|Phil Foden|Kevin De Bruyne|Sa frappe a permis à City de battre l’Inter.
+Quel club a éliminé le PSG lors de la « remontada » de 2017 ?|Barcelone|Real Madrid|Bayern Munich|Manchester United|Barcelone a gagné le retour 6-1 après avoir perdu 4-0 à Paris.
+Qui entraînait le Real lors des trois victoires consécutives de 2016 à 2018 ?|Zinédine Zidane|Carlo Ancelotti|José Mourinho|Pep Guardiola|Zidane avait aussi gagné la compétition comme joueur en 2002.
+Quel club a gagné la finale 2020 face au PSG ?|Bayern Munich|Dortmund|Liverpool|Juventus|Kingsley Coman a marqué l’unique but à Lisbonne.
+
+Quel pays a remporté le Mondial 2022 ?|Argentine|France|Brésil|Croatie|L’Argentine a gagné aux tirs au but après un nul 3-3.
+Qui a terminé meilleur buteur du Mondial 2022 ?|Kylian Mbappé|Lionel Messi|Julián Álvarez|Olivier Giroud|Mbappé a inscrit huit buts, dont trois en finale.
+Quelle sélection comptait cinq titres mondiaux fin 2022 ?|Brésil|Allemagne|Italie|Argentine|Le Brésil a gagné en 1958, 1962, 1970, 1994 et 2002.
+Qui a battu le Brésil 7-1 en demi-finale en 2014 ?|Allemagne|Pays-Bas|Espagne|France|Le score était déjà de 5-0 à la pause.
+Quel pays a accueilli le Mondial 2010 ?|Afrique du Sud|Brésil|Japon|Mexique|C’était le premier Mondial masculin organisé en Afrique.
+Qui a inscrit le but décisif de la finale 2010 ?|Andrés Iniesta|Xavi|David Villa|Fernando Torres|Iniesta a marqué en prolongation face aux Pays-Bas.
+Quel pays a atteint les demi-finales en 2022, une première pour l’Afrique ?|Maroc|Sénégal|Cameroun|Ghana|Le Maroc a éliminé l’Espagne puis le Portugal.
+Quel joueur détenait le record de buts cumulés en Coupe du monde masculine fin 2022 ?|Miroslav Klose|Ronaldo Nazário|Pelé|Just Fontaine|Klose a marqué 16 buts en quatre éditions.
+Quel pays a remporté la toute première Coupe du monde en 1930 ?|Uruguay|Brésil|Argentine|Italie|L’Uruguay s’est imposé chez lui face à l’Argentine.
+Qui a remporté le Mondial 2006 aux tirs au but ?|Italie|France|Portugal|Allemagne|Fabio Grosso a transformé le dernier tir italien.
+
+Qui a inscrit deux buts de la tête en finale du Mondial 1998 ?|Zinédine Zidane|Emmanuel Petit|Youri Djorkaeff|David Trezeguet|Les deux buts sont venus de corners.
+Qui était le capitaine des Bleus en finale du Mondial 2018 ?|Hugo Lloris|Raphaël Varane|Paul Pogba|Blaise Matuidi|Le gardien a soulevé la coupe à Moscou.
+Qui a inscrit le but en or en finale de l’Euro 2000 ?|David Trezeguet|Sylvain Wiltord|Thierry Henry|Robert Pirès|Wiltord a égalisé avant la reprise de Trezeguet en prolongation.
+Quelle équipe les Bleus ont-ils battue en finale du Mondial 2018 ?|Croatie|Belgique|Argentine|Uruguay|La France a remporté cette finale 4-2.
+Quel joueur a été le premier à dépasser Thierry Henry au classement des buteurs des Bleus en 2022 ?|Olivier Giroud|Antoine Griezmann|Kylian Mbappé|Karim Benzema|Giroud a marqué son 52ᵉ but contre la Pologne.
+Qui a inscrit les deux buts français en demi-finale du Mondial 1998 ?|Lilian Thuram|Laurent Blanc|Marcel Desailly|Bixente Lizarazu|Ce sont ses deux seuls buts avec les Bleus.
+Quel numéro portait Mbappé au Mondial 2018 ?|10|7|9|11|Griezmann portait le 7 et Giroud le 9.
+Qui sélectionnait les Bleus lors de leur victoire au Mondial 1998 ?|Aimé Jacquet|Roger Lemerre|Raymond Domenech|Didier Deschamps|Deschamps était alors capitaine.
+Qui a terminé meilleur buteur de l’Euro 2016 ?|Antoine Griezmann|Dimitri Payet|Cristiano Ronaldo|Olivier Giroud|Griezmann a inscrit six buts dans le tournoi.
+Quel milieu français a été champion d’Angleterre avec Leicester puis Chelsea en 2016 et 2017 ?|N’Golo Kanté|Paul Pogba|Moussa Sissoko|Blaise Matuidi|Kanté a enchaîné deux titres avec deux clubs différents.
+
+Quel club joue à Anfield ?|Liverpool|Everton|Arsenal|Chelsea|La tribune du Kop est célèbre pour ses chants.
+Dans quelle ville se trouve le stade Saint-Symphorien du FC Metz ?|Longeville-lès-Metz|Nancy|Thionville|Montigny-lès-Metz|Le stade se situe sur la commune voisine de Metz, au bord de la Moselle.
+Quel club surnomme-t-on les Gunners ?|Arsenal|Tottenham|West Ham|Fulham|Un canon figure sur l’écusson du club londonien.
+Quel autre club partageait San Siro avec le Milan AC en 2024 ?|Inter Milan|Juventus|Torino|AS Rome|Les deux clubs s’y affrontent lors du derby de la Madonnina.
+Quel club joue au Vélodrome ?|Marseille|Lyon|Nice|Monaco|Le stade marseillais a ouvert en 1937.
+À quel club associe-t-on le Mur jaune ?|Borussia Dortmund|Villarreal|Nantes|Bayern Munich|Il s’agit de la tribune sud du stade de Dortmund.
+Quel club espagnol joue au Santiago-Bernabéu ?|Real Madrid|Atlético de Madrid|Valence|Séville|Le stade porte le nom d’un ancien président du Real.
+Quel club est associé au stade Old Trafford ?|Manchester United|Manchester City|Leeds United|Newcastle|Le stade est surnommé le Théâtre des rêves.
+Dans quelle ville joue le Celtic FC ?|Glasgow|Dublin|Édimbourg|Belfast|Le Celtic et les Rangers disputent le derby Old Firm.
+Quelle équipe française joue dans le « Chaudron » ?|Saint-Étienne|Lens|Strasbourg|Bordeaux|C’est le surnom du stade Geoffroy-Guichard.
+
+Qui a remporté son huitième Ballon d’or en 2023 ?|Lionel Messi|Cristiano Ronaldo|Karim Benzema|Luka Modrić|Messi avait reçu son premier trophée en 2009.
+Quel Français a gagné le Ballon d’or en 2022 ?|Karim Benzema|Kylian Mbappé|Antoine Griezmann|N’Golo Kanté|Il avait remporté la Liga et la Ligue des champions avec le Real.
+Quel Croate a remporté le trophée en 2018 ?|Luka Modrić|Ivan Rakitić|Mario Mandžukić|Ivan Perišić|Modrić a aussi atteint la finale du Mondial cette année-là.
+Quel Brésilien a remporté le Ballon d’or 2005 avec le Barça ?|Ronaldinho|Kaká|Ronaldo|Robinho|Son compatriote Kaká a gagné en 2007.
+Dans quel club jouait Cristiano Ronaldo lors de son premier Ballon d’or en 2008 ?|Manchester United|Real Madrid|Juventus|Sporting Portugal|Il a rejoint Madrid l’année suivante.
+Quel défenseur italien a remporté le Ballon d’or 2006 ?|Fabio Cannavaro|Paolo Maldini|Alessandro Nesta|Marco Materazzi|Il était capitaine de l’Italie championne du monde.
+Quel joueur africain a remporté le trophée en 1995 ?|George Weah|Didier Drogba|Samuel Eto’o|Sadio Mané|Le Libérien a joué au PSG puis au Milan AC cette année-là.
+Qui a gagné le Ballon d’or masculin en 2020 ?|Personne|Robert Lewandowski|Lionel Messi|Cristiano Ronaldo|France Football a annulé l’édition en raison de la pandémie.
+Quel Français a remporté trois Ballons d’or de suite de 1983 à 1985 ?|Michel Platini|Jean-Pierre Papin|Zinédine Zidane|Raymond Kopa|Platini évoluait à la Juventus.
+Quel gardien soviétique a gagné le Ballon d’or en 1963 ?|Lev Yachine|Dino Zoff|Gianluigi Buffon|Manuel Neuer|On le surnommait l’Araignée noire.`.split('\n\n').map(t=>t.split('\n').map(q=>q.split('|')));
+const $=s=>document.getElementById(s),app=$('app'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const palette=['#ff995d','#9c9bff','#51dfbf','#70b8ff','#ff86ab','#ffcf59'];
+const art=[
+'M8 24h48v30H8z M18 24v30m28-30v30M8 36h48M8 45h48 M32 6v14m-7-7h14',
+'M20 8h24v18q0 15-12 15T20 26Z M20 13H7q0 20 15 20m22-20h13q0 20-15 20M32 41v11M20 56h24',
+'M56 32a24 24 0 1 1-48 0 24 24 0 1 1 48 0M8 32h48M32 8q-23 24 0 48 23-24 0-48M14 17q18 9 36 0M14 47q18-9 36 0',
+'M23 9Q32 24 41 9L58 17l-5 14-8-3v28H19V28l-8 3-5-14Z M29 29l5-3v17',
+'M6 25a26 10 0 1 1 52 0a26 10 0 1 1-52 0M6 25l5 22q21 13 42 0l5-22M21 36v14m22-14v14M14 16V6h10m26 10V6H40',
+'M53 27a21 21 0 1 1-42 0 21 21 0 1 1 42 0M32 17l10 8-4 11H26l-4-11Z M32 17V6M22 25l-10-3m30 3 10-3M26 36l-6 7m18-7 6 7M18 56h28'];
+function icon(d,c='currentColor',size=21){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+const ball=`<svg viewBox="0 0 390 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shade" x2=".6" y2="1"><stop stop-color="white"/><stop offset=".65" stop-color="#f0f3ff"/><stop offset="1" stop-color="#b0a7e4"/></linearGradient><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#101422"/></pattern></defs>
+<path fill="url(#dots)" opacity=".13" d="M75 300 295 0h95v300Z"/><path fill="#a594ff" d="M0 245 390 60v54ZM65 300 390 141v52ZM100 130 390 0H280Z"/>
+<g fill="#cbff83"><path d="M30 210 250 102l20 48ZM76 250 260 155l18 37ZM115 148 233 79l15 25Z"/><path d="M344 30l4 15 14 4-14 3-4 16-4-16-15-3 15-4ZM130 84l3 10 11 3-11 3-3 11-3-11-11-3 11-3Z"/></g>
+<g transform="translate(260 148) rotate(-17)" stroke="#101422" stroke-linejoin="round"><circle r="99" cy="6" fill="#101422"/><circle r="98" stroke-width="6" fill="url(#shade)"/>
+<path fill="none" stroke-width="3" d="M0-36V-69M34-11 66-21M21 29 42 56M-21 29-42 56M-34-11-66-21M-25-81-76-43M25-81 76-43M88 0 67 53M-88 0-67 53M23 81H-23"/>
+<g fill="#101422"><path d="M0-37 35-11 22 30H-22L-35-11Z"/>${[0,72,144,216,288].map(a=>'<path transform="rotate('+a+')" d="M0-64-27-80-17-96H17L27-80Z"/>').join('')}</g></g><path fill="white" d="M347 184l5 18 18 5-18 5-5 18-5-18-18-5 18-5Z"/></svg>`;
+let page=0,mode=-1,round=[],pos,points,locked,historyList=[],filter=31,auth,db,A,F,uid='local',nick='Invité',records={},players=[],unsubscribe,ready=!firebaseConfig;
+function loadLocal(){try{records=JSON.parse(localStorage.fcBest||'{}');nick=localStorage.fcName||'Invité'}catch{}players=Object.keys(records).length?[{id:uid,nick,...records}]:[]}
+const formats=['Réponse libre','Top 10','Au plus proche','Devine le joueur','Contre-la-montre'];
+const labels=['Écris ta réponse','Complète le classement','Estime le nombre','Reconnais son parcours','90 secondes par défi'];
+const extra=[
+`Qui était le meilleur buteur de l’histoire de la Ligue des champions fin 2023 ?|Cristiano Ronaldo
+Qui a inscrit le troisième but des Bleus en finale du Mondial 1998 ?|Emmanuel Petit
+Quel club anglais a été champion en 2016 avec Claudio Ranieri ?|Leicester City
+Qui était le gardien titulaire de l’Espagne championne du monde en 2010 ?|Iker Casillas
+Qui a marqué le but de la victoire allemande en finale du Mondial 2014 ?|Mario Götze
+Quel pays a remporté l’Euro 2016 en France ?|Portugal
+Quel club a remporté la Ligue des champions 2004 avec José Mourinho ?|FC Porto
+Quel Brésilien portait le numéro 10 au PSG en 2018-2019 ?|Neymar
+Qui a gagné le Ballon d’or en 1998 ?|Zinédine Zidane
+Qui a marqué la volée des Bleus contre l’Argentine en huitième de finale en 2018 ?|Benjamin Pavard`,
+`Buteurs de Ligue des champions · 1992-93 à 2023-24, hors qualifications. Trois joueurs sont à égalité au 9ᵉ rang, trouve 10 noms sur 11.|Cristiano Ronaldo,Lionel Messi,Robert Lewandowski,Karim Benzema,Raúl González,Ruud van Nistelrooy,Thomas Müller,Thierry Henry,Zlatan Ibrahimović,Kylian Mbappé,Andriy Shevchenko
+Ballon d’or 2023|Lionel Messi,Erling Haaland,Kylian Mbappé,Kevin De Bruyne,Rodri,Vinícius Júnior,Julián Álvarez,Victor Osimhen,Bernardo Silva,Luka Modrić
+Ligue 1 · 2023-2024|Paris Saint-Germain,Monaco,Brest,Lille,Nice,Lyon,Lens,Marseille,Reims,Rennes
+Premier League · 2023-2024|Manchester City,Arsenal,Liverpool,Aston Villa,Tottenham,Chelsea,Newcastle,Manchester United,West Ham,Crystal Palace
+Liga · 2023-2024|Real Madrid,Barcelone,Gérone,Atlético de Madrid,Athletic Bilbao,Real Sociedad,Betis Séville,Villarreal,Valence,Alavés
+Serie A · 2023-2024|Inter Milan,AC Milan,Juventus,Atalanta,Bologne,AS Rome,Lazio,Fiorentina,Torino,Naples
+Bundesliga · 2023-2024|Bayer Leverkusen,Stuttgart,Bayern Munich,RB Leipzig,Dortmund,Eintracht Francfort,Hoffenheim,Heidenheim,Werder Brême,Fribourg
+Ballon d’or 2022|Karim Benzema,Sadio Mané,Kevin De Bruyne,Robert Lewandowski,Mohamed Salah,Kylian Mbappé,Thibaut Courtois,Vinícius Júnior,Luka Modrić,Erling Haaland
+Ballon d’or 2024|Rodri,Vinícius Júnior,Jude Bellingham,Dani Carvajal,Erling Haaland,Kylian Mbappé,Lautaro Martínez,Lamine Yamal,Toni Kroos,Harry Kane
+Meilleurs buteurs de Premier League · 1992-93 à 2023-24|Alan Shearer,Harry Kane,Wayne Rooney,Andy Cole,Sergio Agüero,Frank Lampard,Thierry Henry,Robbie Fowler,Jermain Defoe,Mohamed Salah`,
+`Combien de buts Lionel Messi a-t-il inscrits en Liga ?|474
+Combien de buts Cristiano Ronaldo a-t-il marqués en Liga ?|311
+Combien de buts Alan Shearer a-t-il marqués en Premier League depuis sa création en 1992 ?|260
+Combien de buts Kylian Mbappé a-t-il inscrits au PSG, toutes compétitions officielles confondues ?|256
+Combien de buts Thierry Henry a-t-il inscrits en Premier League ?|175
+Combien de buts Karim Benzema a-t-il marqués en Liga ?|238
+Combien de sélections Hugo Lloris compte-t-il en équipe de France A ?|145
+Combien de buts ont été marqués pendant le Mondial 2022, hors séances de tirs au but ?|172
+Combien de buts Lionel Messi a-t-il inscrits en Ligue des champions, hors qualifications ?|129
+Combien de buts Robert Lewandowski a-t-il marqués en Bundesliga ?|312`,
+`Monaco → Juventus → Arsenal → Barcelone → New York Red Bulls|Thierry Henry
+Sporting Portugal → Manchester United → Real Madrid → Juventus → Manchester United → Al-Nassr|Cristiano Ronaldo
+Santos → Barcelone → PSG → Al-Hilal|Neymar
+Cannes → Bordeaux → Juventus → Real Madrid|Zinédine Zidane
+Monaco → PSG → Real Madrid|Kylian Mbappé
+Groningue → Ajax → Liverpool → Barcelone → Atlético de Madrid|Luis Suárez
+Boulogne → Caen → Leicester → Chelsea → Al-Ittihad|N’Golo Kanté
+Le Mans → Guingamp → Marseille → Chelsea → Shanghai Shenhua → Galatasaray → Chelsea|Didier Drogba
+Metz → Salzbourg → Southampton → Liverpool → Bayern Munich → Al-Nassr|Sadio Mané
+Lech Poznań → Dortmund → Bayern Munich → Barcelone|Robert Lewandowski`,
+`Les 23 Bleus champions du monde en 2018|Hugo Lloris,Steve Mandanda,Alphonse Areola,Benjamin Pavard,Djibril Sidibé,Raphaël Varane,Samuel Umtiti,Adil Rami,Presnel Kimpembe,Lucas Hernandez,Benjamin Mendy,Paul Pogba,N’Golo Kanté,Blaise Matuidi,Steven Nzonzi,Corentin Tolisso,Antoine Griezmann,Kylian Mbappé,Olivier Giroud,Ousmane Dembélé,Thomas Lemar,Nabil Fekir,Florian Thauvin
+Pays champions du monde jusqu’en 2022|Uruguay,Italie,Allemagne,Brésil,Angleterre,Argentine,France,Espagne
+Les quarts de finalistes du Mondial 2022|Pays-Bas,Argentine,Croatie,Brésil,Angleterre,France,Maroc,Portugal
+Clubs vainqueurs de la Ligue des champions de 1993 à 2024 inclus|Marseille,AC Milan,Ajax,Juventus,Dortmund,Real Madrid,Manchester United,Bayern Munich,FC Porto,Liverpool,Barcelone,Inter Milan,Chelsea,Manchester City
+Les 18 clubs de Ligue 1 en 2023-2024|Paris Saint-Germain,Monaco,Brest,Lille,Nice,Lyon,Lens,Marseille,Reims,Rennes,Toulouse,Montpellier,Strasbourg,Nantes,Le Havre,Metz,Lorient,Clermont
+Ballons d’or masculins de 2000 à 2024 inclus|Luís Figo,Michael Owen,Ronaldo Nazário,Pavel Nedvěd,Andriy Shevchenko,Ronaldinho,Fabio Cannavaro,Kaká,Cristiano Ronaldo,Lionel Messi,Luka Modrić,Karim Benzema,Rodri
+Les titulaires français au coup d’envoi de la finale du Mondial 1998|Fabien Barthez,Lilian Thuram,Marcel Desailly,Frank Lebœuf,Bixente Lizarazu,Didier Deschamps,Christian Karembeu,Emmanuel Petit,Zinédine Zidane,Youri Djorkaeff,Stéphane Guivarc’h
+Les 20 clubs de Premier League en 2023-2024|Manchester City,Arsenal,Liverpool,Aston Villa,Tottenham,Chelsea,Newcastle,Manchester United,West Ham,Crystal Palace,Brighton,Bournemouth,Fulham,Wolverhampton,Everton,Brentford,Nottingham Forest,Luton Town,Burnley,Sheffield United
+Pays vainqueurs de l’Euro de 1960 à 2024 inclus · noms historiques acceptés|URSS,Espagne,Italie,Allemagne,Tchécoslovaquie,France,Pays-Bas,Danemark,Grèce,Portugal
+Les huit quarts de finalistes de l’Euro 2024|Allemagne,Espagne,Portugal,France,Angleterre,Suisse,Pays-Bas,Turquie`
+].map(s=>s.split('\n').map(l=>{let [q,a]=l.split('|');return {q,a:a.split(',')}}));
+const aliases=Object.fromEntries(`Cristiano Ronaldo|cr7|ronaldo|cristiano|cristiano ronldo
+Ronaldo Nazário|r9|ronaldo|ronaldo nazario de lima|ronaldo bresilien
+Lionel Messi|leo messi|la pulga
+Kylian Mbappé|mbappe lottin|kiki|kyks
+Karim Benzema|kb9|benzema karim
+Neymar|neymar jr|neymar junior|ney
+Zinédine Zidane|zizou|zz
+Mario Götze|goetze|mario goetze
+Thierry Henry|titi|titi henry
+Robert Lewandowski|lewa
+Raúl González|raul|raul gonzalez blanco
+Ruud van Nistelrooy|van nistelrooy|van nistelrooij|nistelrooy|rvn
+Thomas Müller|mueller|thomas mueller
+Zlatan Ibrahimović|ibra|zlatan
+Kevin De Bruyne|de bruyne|bruyne|kdb
+Vinícius Júnior|vini|vini jr|vinicius|vinicius jr
+Bernardo Silva|bernardo
+Lautaro Martínez|lautaro
+Rodri|rodrigo hernandez|rodrigo
+Andy Cole|andrew cole
+Sergio Agüero|kun aguero|kun
+Frank Lebœuf|leboeuf
+Paris Saint-Germain|psg|paris|paris sg|paris saint germain fc
+Monaco|as monaco|asm
+Brest|stade brestois|stade brestois 29|sb29
+Lille|losc|lille osc
+Nice|ogc nice
+Lyon|ol|olympique lyonnais
+Lens|rc lens|rcl
+Marseille|om|olympique de marseille
+Reims|stade de reims
+Rennes|stade rennais|stade rennais fc
+Toulouse|tfc
+Le Havre|hac|le havre ac
+Strasbourg|rcsa|rc strasbourg
+Clermont|clermont foot
+Montpellier|mhsc
+Manchester City|man city|city
+Manchester United|man utd|man united|united|manchester utd|mu
+Newcastle|newcastle united
+Tottenham|spurs|tottenham hotspur
+West Ham|west ham united
+Real Madrid|real|real madrid cf
+Barcelone|barca|fc barcelone|barcelona|fc barcelona
+Gérone|girona
+Atlético de Madrid|atletico madrid|atletico|atleti
+Athletic Bilbao|bilbao|athletic club|athletic
+Real Sociedad|sociedad
+Betis Séville|real betis|betis|real betis balompie
+Valence|valencia
+Alavés|deportivo alaves
+Inter Milan|inter|internazionale|inter milano
+AC Milan|milan ac|milan
+Juventus|juve|juventus turin
+Atalanta|atalanta bergame|atalanta bergamo
+Bologne|bologna
+AS Rome|roma|as roma|rome
+Lazio|lazio rome
+Torino|torino fc
+Naples|napoli|ssc napoli
+Bayer Leverkusen|leverkusen|bayer 04 leverkusen
+Stuttgart|vfb stuttgart
+Bayern Munich|bayern|bayern munchen|bayern munich fc
+RB Leipzig|leipzig
+Dortmund|borussia dortmund|bvb
+Eintracht Francfort|francfort|frankfurt|eintracht frankfurt
+Werder Brême|werder bremen|breme|bremen
+Fribourg|freiburg|sc freiburg
+Ajax|ajax amsterdam
+Leicester City|leicester
+Wolverhampton|wolves|wolverhampton wanderers
+Nottingham Forest|nottingham|forest
+Luton Town|luton
+Sheffield United|sheffield utd|sheffield
+Brighton|brighton and hove albion
+Allemagne|rfa|allemagne de l ouest|germany
+Pays-Bas|hollande|netherlands
+URSS|union sovietique
+Brésil|brazil
+Espagne|spain
+Angleterre|england
+Italie|italy
+Turquie|turkiye`.split('\n').map(l=>{let [n,...a]=l.split('|');return [n,a]}));
+const multi=m=>m===1||m===4;
+const keyOf=(m,i)=>'x'+m+(multi(m)?'_'+i:'');
+const cap=(m,i)=>m===4?extra[4][i].a.length:m===2?50:10;
+const groups=formats.map((_,m)=>Array.from({length:multi(m)?10:1},(_,i)=>keyOf(m,i)));
+const maxes=groups.map((g,m)=>g.reduce((a,k,i)=>a+cap(m,i),0));
+const maxTotal=60+maxes.reduce((a,b)=>a+b);
+const subtotal=(p,m)=>groups[m].some(k=>p[k]!=null)?groups[m].reduce((a,k)=>a+(p[k]||0),0):undefined;
+const norm=s=>s.toLowerCase().replaceAll('œ','oe').replaceAll('ø','o').replaceAll('ł','l').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const clubs=new Set([...extra[1].slice(2,7),extra[4][3],extra[4][4],extra[4][7]].flatMap(t=>t.a));
+function variants(n){if(n==='Demba Ba')return ['dembaba','ba'];let a=[n,...(aliases[n]||[])];if(clubs.has(n))a.push('fc '+n,n+' fc',n.replace(/^FC /,''));else if(!['Vinícius Júnior','Ruud van Nistelrooy','Kevin De Bruyne','Ronaldo Nazário'].includes(n))a.push(n.split(' ').pop());return a.map(norm)}
+function near(x,y){
+ if(Math.min(x.length,y.length)<5||Math.abs(x.length-y.length)>1)return false;
+ if(y.length>x.length)return near(y,x);
+ let i=0;while(i<x.length&&x[i]===y[i])i++;
+ if(x.length!==y.length)return x.slice(i+1)===y.slice(i);
+ return x.slice(i+1)===y.slice(i+1)||(x[i]===y[i+1]&&x[i+1]===y[i]&&x.slice(i+2)===y.slice(i+2))
+}
+function matchName(s,list){let x=norm(s),a=list.map(variants),matches=a.flatMap((v,i)=>v.includes(x)?[i]:[]);
+ if(!matches.length)matches=a.flatMap((v,i)=>v.some(y=>near(x,y))?[i]:[]);
+ return matches.length>1?-2:matches[0]??-1}
+let fm,idx,tasks,found,clock,deadline,assisted,tab=1,logItems;
+function switchTab(t){tab=t;draw()}
+function modes(){return `<div class="switch"><button onclick="switchTab(1)" class="${tab?'on':''}">Réponses libres</button><button onclick="switchTab(0)" class="${tab?'':'on'}">QCM par thème</button></div>`}
+function selection(){return `<div class="grid fm">${formats.map((f,m)=>`<button class="tile" style="--c:${palette[m]}" onclick="choose(${m})"><div class="row">${icon(['M10 10h44v32H28L12 54V42h-2ZM20 21h24M20 31h15',art[1],'M56 32a24 24 0 1 1-48 0 24 24 0 1 1 48 0M45 32a13 13 0 1 1-26 0 13 13 0 1 1 26 0M32 32 57 7',art[3],'M53 36a21 21 0 1 1-42 0 21 21 0 1 1 42 0M32 15V6m-7 0h14M32 24v12l9 5M48 20l5-6'][m],palette[m],44)}<span class="arrow">→</span></div><strong>${f}</strong><small>${labels[m]}</small><div class="bar"><i style="width:${100*(subtotal(records,m)||0)/maxes[m]}%"></i></div><small>${subtotal(records,m)??0} / ${maxes[m]} pts</small></button>`).join('')}</div>`}
+function choose(m){
+ if(!uid||!ready){go(2);return}
+ fm=m;page=5;draw();scrollTo(0,0);
+ let desc=['Réponds aux 10 questions. Le nom de famille suffit. Un indice révèle la première lettre, mais annule le point de la question.','Retrouve les 10 premiers dans l’ordre que tu veux. Chaque bonne réponse rapporte un point.','Donne un nombre entier. Réponse exacte +5, écart de 1 à 5 +4, de 6 à 10 +3, de 11 à 20 +2, de 21 à 30 +1. Au-delà, 0.','Reconnais le joueur à partir d’un extrait de sa carrière en club. Un indice révèle la première lettre, mais annule le point.','Choisis une liste. Tu as 90 secondes dès le lancement pour donner le plus de noms possible. Chaque bonne réponse rapporte un point.'][m];
+ app.innerHTML=`<div class="wrap"><button class="ghost" onclick="go(0)">← Accueil</button><h2>${formats[m]}</h2><p>${desc}</p>${multi(m)?extra[m].map((t,i)=>`<button class="row full challenge" onclick="launch(${i})"><span><small class="accent">DÉFI ${i+1}</small><br>${t.q}</span><small>${records[keyOf(m,i)]??'–'}/${cap(m,i)} →</small></button>`).join(''):'<button class="primary full" onclick="launch(0)">Jouer les 10 questions →</button>'}</div>`
+}
+function launch(i){idx=i;page=3;draw();tasks=multi(fm)?[extra[fm][i]]:shuffle(extra[fm]);pos=points=0;logItems=[];found=new Set();renderTask();if(fm===4){deadline=Date.now()+90000;clock=setInterval(tick,200);tick()}}
+function tick(){if(page!==3||fm!==4)return;let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('timer').textContent=left+' s';if(left<=10)$('timer').className='error';if(!left)endExtra()}
+function renderTask(){let t=tasks[pos],many=multi(fm);assisted=locked=false;
+ app.innerHTML=`<div class="wrap play"><div class="row"><button class="ghost" onclick="go(0)">← Quitter</button><b id="timer" class="accent"></b><b id="pts">${points} / ${cap(fm,idx)}</b></div><div class="bar"><i id="progress" style="width:${many?0:(pos+1)*10}%"></i></div><p class="tag accent">${formats[fm]} · ${many?idx+1:pos+1}/10</p><h2>${t.q}</h2><p class="note">${many?'Un nom à la fois, dans l’ordre de ton choix.':fm===2?'5 pts si exact · 4 à ±5 · 3 à ±10 · 2 à ±20 · 1 à ±30':fm===3?'Quel joueur reconnais-tu dans cet extrait de carrière ?':'Le nom de famille suffit.'}</p>
+ <div id="entry"><form class="line" onsubmit="submitGuess(event)"><input aria-label="Ta réponse" id="guess" maxlength="70" autocomplete="off" autocorrect="off" spellcheck="false" ${fm===2?'inputmode="numeric"':''} placeholder="${fm===2?'Ton estimation':'Ta réponse'}"><button class="primary">Valider</button></form>
+ <div class="row">${fm===0||fm===3?'<button id="hint" class="ghost" onclick="hint()">Indice (−1 pt)</button>':'<span></span>'}<button class="ghost" onclick="skipExtra()">${many?'Terminer':'Passer'} →</button></div></div>
+ <div id="notice" role="status"></div><div id="slots"></div></div>`;scrollTo(0,0);if(many)$('slots').innerHTML=slots();$('guess').focus({preventScroll:true})}
+function hint(){assisted=true;$('hint').textContent='Initiales · '+tasks[pos].a[0].split(' ').map(w=>w[0]).join(' ');$('hint').disabled=true;$('guess').focus()}
+function slots(done=false){return tasks[pos].a.map((n,i)=>`<div class="slot ${found.has(i)?'accent':''}"><b>${fm===1?(idx===0&&i>=8?'9=':i+1):found.has(i)?'✓':'·'}</b> ${found.has(i)||done?n:'••••••'}</div>`).join('')}
+function skipExtra(){if(multi(fm)){if(confirm('Terminer et afficher la correction ?'))endExtra();else $('guess').focus()}else evaluateGuess('')}
+function submitGuess(e){e.preventDefault();if(locked||page!==3)return;let s=$('guess').value.trim();if(!norm(s)||fm===2&&!/^\d{1,7}$/.test(s)){$('notice').textContent=fm===2?'Saisis un nombre entier positif.':'Saisis une réponse.';return}
+ if(!multi(fm))return evaluateGuess(s);
+ if(fm===4&&Date.now()>=deadline)return endExtra();
+ let a=tasks[0].a,j=matchName(s,a);$('guess').value='';$('guess').focus();
+ if(j<0||found.has(j)){$('notice').textContent=j===-2?'Précise le prénom ou le surnom.':j<0?'Ce nom ne figure pas dans la liste.':'Déjà trouvé !';return}
+ found.add(j);points++;$('notice').textContent='✓ '+a[j]+'  +1';$('slots').innerHTML=slots();$('pts').textContent=points+' / '+cap(fm,idx);$('progress').style.width=100*points/cap(fm,idx)+'%';if(points===cap(fm,idx))endExtra()
+}
+function evaluateGuess(s){if(locked)return;locked=true;let t=tasks[pos],a=t.a[0],d=Math.abs(Number(s)-Number(a)),score=!s?0:fm===2?[0,5,10,20,30].filter(v=>d<=v).length:Number(matchName(s,t.a)===0),ok=fm===2?s&&d===0:score>0;
+ if(assisted)score=0;points+=score;logItems.push(`<p><b>${t.q}</b><br>Ta réponse · ${esc(s)||'Passée'}<br>Solution · ${a} (+${score})</p>`);
+ $('entry').hidden=true;$('pts').textContent=points+' / '+cap(fm,idx);$('notice').innerHTML=`<div class="box"><b class="${ok?'accent':'error'}">${ok?'Bien joué !':s?'Ta réponse · '+esc(s):'Passée'} &nbsp; +${score} pt${score>1?'s':''}</b><p>Solution · ${a}${fm===2&&s?' · Écart de '+d:''}${assisted?' · Indice utilisé':''}</p><button class="primary full" onclick="if(++pos===10)endExtra();else renderTask()">${pos===9?'Voir mon score':'Continuer'} →</button></div>`;$('notice').scrollIntoView({block:'nearest'})}
+function endExtra(){if(page!==3)return;clearInterval(clock);page=4;draw();let key=keyOf(fm,idx),better=points>(records[key]??-1);
+ app.innerHTML=`<div class="wrap"><div class="box center"><div class="tag">${formats[fm]}</div><div class="score">${points}/${cap(fm,idx)}</div><h2>${points===cap(fm,idx)?'Sans faute !':fm===4&&Date.now()>=deadline?'Temps écoulé !':'Partie terminée'}</h2><p id="saved">${better?'Nouveau record !':'Record · '+records[key]}</p>
+ <button class="primary full" onclick="launch(idx)">Rejouer</button><button class="full" onclick="choose(fm)">${multi(fm)?'Choisir une liste':'Retour au mode'}</button><button class="ghost full" onclick="filter=fm+6;go(1)">Classement</button></div>
+ ${multi(fm)?'<p>'+tasks[0].q+'</p><div id="slots">'+slots(true)+'</div>':'<details class="box"><summary>Revoir les réponses</summary>'+logItems.join('')+'</details>'}</div>`;scrollTo(0,0);if(better)save(key,points)}
+let pack,sessionIndex,sessionScore,sessionLog,current,mixClock,expires,guesses,tried,done;
+const series=[
+ [
+  {
+   "q": "Quel club français surnomme-t-on les Canaris ?",
+   "m": 5,
+   "a": [
+    "Nantes"
+   ],
+   "options": [
+    "Nantes",
+    "Lorient",
+    "Metz",
+    "Sochaux"
+   ],
+   "why": "Le surnom vient du jaune de leur maillot."
+  },
+  {
+   "q": "Quel milieu des Bleus a marqué le troisième but français en finale du Mondial 2018 ?",
+   "m": 0,
+   "a": [
+    "Paul Pogba"
+   ]
+  },
+  {
+   "q": "En finale de la Ligue des champions 1999, qui Manchester United a-t-il battu ?",
+   "m": 5,
+   "a": [
+    "Bayern Munich"
+   ],
+   "options": [
+    "Bayern Munich",
+    "Juventus",
+    "Valence",
+    "Dortmund"
+   ],
+   "why": "Sheringham et Solskjær ont renversé le match dans le temps additionnel."
+  },
+  {
+   "q": "Grêmio → PSG → Barcelone → AC Milan → Flamengo",
+   "m": 3,
+   "a": [
+    "Ronaldinho"
+   ]
+  },
+  {
+   "q": "Quel joueur a marqué le but du titre pour Manchester City dans le temps additionnel contre QPR en 2012 ?",
+   "m": 5,
+   "a": [
+    "Sergio Agüero"
+   ],
+   "options": [
+    "Sergio Agüero",
+    "David Silva",
+    "Carlos Tévez",
+    "Mario Balotelli"
+   ],
+   "why": "Son but à la 94ᵉ minute a donné la victoire 3-2 à City."
+  },
+  {
+   "q": "Combien de buts ont été inscrits au Mondial 2018, hors séances de tirs au but ?",
+   "m": 2,
+   "a": [
+    "169"
+   ]
+  },
+  {
+   "q": "Cite cinq des huit sélections en quarts de finale du Mondial 2018.",
+   "m": 4,
+   "a": [
+    "Uruguay",
+    "France",
+    "Brésil",
+    "Belgique",
+    "Suède",
+    "Angleterre",
+    "Russie",
+    "Croatie"
+   ]
+  },
+  {
+   "q": "São Paulo → AC Milan → Real Madrid → AC Milan",
+   "m": 3,
+   "a": [
+    "Kaká"
+   ]
+  },
+  {
+   "q": "Quel club a terminé la saison 2003-2004 de Premier League sans perdre un match ?",
+   "m": 5,
+   "a": [
+    "Arsenal"
+   ],
+   "options": [
+    "Arsenal",
+    "Chelsea",
+    "Manchester United",
+    "Liverpool"
+   ],
+   "why": "Les Invincibles d’Arsène Wenger ont remporté 26 matchs et fait 12 nuls."
+  },
+  {
+   "q": "Everton → Manchester United → Everton → D.C. United → Derby County",
+   "m": 3,
+   "a": [
+    "Wayne Rooney"
+   ]
+  },
+  {
+   "q": "Quel geste consiste à piquer doucement un penalty au centre du but ?",
+   "m": 5,
+   "a": [
+    "Une panenka"
+   ],
+   "options": [
+    "Une panenka",
+    "Une roulette",
+    "Une madjer",
+    "Un sombrero"
+   ],
+   "why": "Antonín Panenka a rendu ce geste célèbre en finale de l’Euro 1976."
+  },
+  {
+   "q": "Quel pays a créé la surprise en remportant l’Euro 2004 chez le Portugal ?",
+   "m": 0,
+   "a": [
+    "Grèce"
+   ]
+  },
+  {
+   "q": "Dans quel pays a eu lieu le Mondial 1994 ?",
+   "m": 5,
+   "a": [
+    "États-Unis"
+   ],
+   "options": [
+    "États-Unis",
+    "Mexique",
+    "Italie",
+    "France"
+   ],
+   "why": "La finale s’est jouée au Rose Bowl, en Californie."
+  },
+  {
+   "q": "Dans quel club italien Diego Maradona a-t-il remporté deux titres de champion d’Italie ?",
+   "m": 0,
+   "a": [
+    "Naples"
+   ]
+  },
+  {
+   "q": "Combien de buts Wayne Rooney a-t-il marqués avec Manchester United, toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "253"
+   ]
+  },
+  {
+   "q": "À quelle sélection associe-t-on le surnom « la Celeste » ?",
+   "m": 5,
+   "a": [
+    "Uruguay"
+   ],
+   "options": [
+    "Uruguay",
+    "Argentine",
+    "Italie",
+    "Grèce"
+   ],
+   "why": "Il fait référence au bleu ciel du maillot uruguayen."
+  },
+  {
+   "q": "Qui entraînait le FC Barcelone lors du sextuplé de 2009 ?",
+   "m": 0,
+   "a": [
+    "Pep Guardiola"
+   ]
+  },
+  {
+   "q": "Ballon d’or masculin 2019 · Cite cinq joueurs du Top 10.",
+   "m": 1,
+   "a": [
+    "Lionel Messi",
+    "Virgil van Dijk",
+    "Cristiano Ronaldo",
+    "Sadio Mané",
+    "Mohamed Salah",
+    "Kylian Mbappé",
+    "Alisson Becker",
+    "Robert Lewandowski",
+    "Bernardo Silva",
+    "Riyad Mahrez"
+   ]
+  },
+  {
+   "q": "Quel gardien a marqué un but de la tête pour Liverpool contre West Bromwich en 2021 ?",
+   "m": 5,
+   "a": [
+    "Alisson Becker"
+   ],
+   "options": [
+    "Alisson Becker",
+    "Ederson",
+    "Pepe Reina",
+    "Simon Mignolet"
+   ],
+   "why": "Le Brésilien est monté sur un corner dans le temps additionnel."
+  },
+  {
+   "q": "Hoffenheim → West Ham → Newcastle → Chelsea → Beşiktaş → Shanghai Shenhua",
+   "m": 3,
+   "a": [
+    "Demba Ba"
+   ]
+  }
+ ],
+ [
+  {
+   "q": "Quel club disputait ses matchs à domicile à Highbury avant de déménager en 2006 ?",
+   "m": 5,
+   "a": [
+    "Arsenal"
+   ],
+   "options": [
+    "Arsenal",
+    "Chelsea",
+    "Tottenham",
+    "Fulham"
+   ],
+   "why": "Les Gunners ont ensuite rejoint l’Emirates Stadium."
+  },
+  {
+   "q": "Quel Brésilien surnommé « O Fenômeno » a inscrit les deux buts de la finale du Mondial 2002 ?",
+   "m": 0,
+   "a": [
+    "Ronaldo Nazário"
+   ]
+  },
+  {
+   "q": "Majorque → Barcelone → Inter Milan → Anji Makhatchkala → Chelsea → Everton",
+   "m": 3,
+   "a": [
+    "Samuel Eto’o"
+   ]
+  },
+  {
+   "q": "Quel pays a organisé le Mondial 2002 avec le Japon ?",
+   "m": 5,
+   "a": [
+    "Corée du Sud"
+   ],
+   "options": [
+    "Corée du Sud",
+    "Chine",
+    "Australie",
+    "Thaïlande"
+   ],
+   "why": "C’était la première édition organisée par deux pays."
+  },
+  {
+   "q": "Sporting Portugal → Barcelone → Real Madrid → Inter Milan",
+   "m": 3,
+   "a": [
+    "Luís Figo"
+   ]
+  },
+  {
+   "q": "Quelle sélection a remporté la Copa América 2021 au Maracanã ?",
+   "m": 5,
+   "a": [
+    "Argentine"
+   ],
+   "options": [
+    "Argentine",
+    "Brésil",
+    "Chili",
+    "Colombie"
+   ],
+   "why": "Ángel Di María a inscrit le seul but de la finale."
+  },
+  {
+   "q": "Anderlecht → Chelsea → West Bromwich → Everton → Manchester United → Inter Milan",
+   "m": 3,
+   "a": [
+    "Romelu Lukaku"
+   ]
+  },
+  {
+   "q": "Quel attaquant espagnol a inscrit le but du 2-1 en finale de l’Euro 2024 face à l’Angleterre ?",
+   "m": 0,
+   "a": [
+    "Mikel Oyarzabal"
+   ]
+  },
+  {
+   "q": "Quel club allemand a remporté la Bundesliga 2023-2024 sans défaite ?",
+   "m": 5,
+   "a": [
+    "Bayer Leverkusen"
+   ],
+   "options": [
+    "Bayer Leverkusen",
+    "Bayern Munich",
+    "Dortmund",
+    "Leipzig"
+   ],
+   "why": "L’équipe de Xabi Alonso a terminé avec 28 victoires et 6 nuls."
+  },
+  {
+   "q": "Cite cinq des huit équipes en quarts de finale de l’Euro 2016.",
+   "m": 4,
+   "a": [
+    "Pologne",
+    "Portugal",
+    "Pays de Galles",
+    "Belgique",
+    "Allemagne",
+    "Italie",
+    "France",
+    "Islande"
+   ]
+  },
+  {
+   "q": "Dans quelle ville se trouve le stade de Wembley ?",
+   "m": 5,
+   "a": [
+    "Londres"
+   ],
+   "options": [
+    "Londres",
+    "Liverpool",
+    "Manchester",
+    "Birmingham"
+   ],
+   "why": "Il accueille notamment les finales de la Coupe d’Angleterre."
+  },
+  {
+   "q": "Combien de sélections Olivier Giroud a-t-il cumulées avec les Bleus ?",
+   "m": 2,
+   "a": [
+    "137"
+   ]
+  },
+  {
+   "q": "Qui a inscrit le premier but de la finale du Mondial 2018 contre son camp ?",
+   "m": 5,
+   "a": [
+    "Mario Mandžukić"
+   ],
+   "options": [
+    "Mario Mandžukić",
+    "Dejan Lovren",
+    "Ivan Perišić",
+    "Domagoj Vida"
+   ],
+   "why": "Le Croate a dévié un coup franc de Griezmann."
+  },
+  {
+   "q": "Quel club anglais a remporté la Ligue des champions en 2019 contre Tottenham ?",
+   "m": 0,
+   "a": [
+    "Liverpool"
+   ]
+  },
+  {
+   "q": "Quel joueur français a été surnommé « le Divin Chauve » ?",
+   "m": 5,
+   "a": [
+    "Fabien Barthez"
+   ],
+   "options": [
+    "Fabien Barthez",
+    "Lilian Thuram",
+    "Laurent Blanc",
+    "David Trezeguet"
+   ],
+   "why": "Laurent Blanc embrassait le crâne du gardien avant les matchs."
+  },
+  {
+   "q": "Combien de buts Harry Kane a-t-il inscrits en équipe première de Tottenham, toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "280"
+   ]
+  },
+  {
+   "q": "Quel club a remporté la Ligue Europa en 2021 aux tirs au but contre Manchester United ?",
+   "m": 5,
+   "a": [
+    "Villarreal"
+   ],
+   "options": [
+    "Villarreal",
+    "Séville",
+    "Atlético de Madrid",
+    "Valence"
+   ],
+   "why": "Le gardien Gerónimo Rulli a marqué son tir puis arrêté celui de De Gea."
+  },
+  {
+   "q": "Ligue 1 · Retrouve cinq clubs parmi les dix premiers de 2016-2017.",
+   "m": 1,
+   "a": [
+    "Monaco",
+    "Paris Saint-Germain",
+    "Nice",
+    "Lyon",
+    "Marseille",
+    "Bordeaux",
+    "Nantes",
+    "Saint-Étienne",
+    "Rennes",
+    "Guingamp"
+   ]
+  },
+  {
+   "q": "Qui a succédé à Sir Alex Ferguson sur le banc de Manchester United en 2013 ?",
+   "m": 0,
+   "a": [
+    "David Moyes"
+   ]
+  },
+  {
+   "q": "Metz → Galatasaray → Marseille → Bayern Munich → Fiorentina → Salernitana",
+   "m": 3,
+   "a": [
+    "Franck Ribéry"
+   ]
+  }
+ ],
+ [
+  {
+   "q": "Quelle équipe le Portugal a-t-il battue en finale de la première Ligue des nations en 2019 ?",
+   "m": 5,
+   "a": [
+    "Pays-Bas"
+   ],
+   "options": [
+    "Pays-Bas",
+    "Angleterre",
+    "Suisse",
+    "Belgique"
+   ],
+   "why": "Gonçalo Guedes a inscrit le seul but de la rencontre."
+  },
+  {
+   "q": "Marseille → Nîmes → Leeds → Manchester United",
+   "m": 3,
+   "a": [
+    "Éric Cantona"
+   ]
+  },
+  {
+   "q": "Quel club écossais dispute le Old Firm face au Celtic ?",
+   "m": 0,
+   "a": [
+    "Rangers"
+   ]
+  },
+  {
+   "q": "Qui a inscrit un triplé pour le Real Madrid contre le PSG en huitième retour de Ligue des champions en 2022 ?",
+   "m": 5,
+   "a": [
+    "Karim Benzema"
+   ],
+   "options": [
+    "Karim Benzema",
+    "Vinícius Júnior",
+    "Luka Modrić",
+    "Rodrygo"
+   ],
+   "why": "Ses trois buts ont été inscrits en seconde période."
+  },
+  {
+   "q": "Quel pays a éliminé la France aux tirs au but en huitième de finale de l’Euro 2020 ?",
+   "m": 0,
+   "a": [
+    "Suisse"
+   ]
+  },
+  {
+   "q": "Combien de buts Edinson Cavani a-t-il marqués pour le PSG toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "200"
+   ]
+  },
+  {
+   "q": "Qui a inscrit le premier triplé en finale de Coupe du monde masculine, en 1966 ?",
+   "m": 5,
+   "a": [
+    "Geoff Hurst"
+   ],
+   "options": [
+    "Geoff Hurst",
+    "Bobby Charlton",
+    "Eusébio",
+    "Pelé"
+   ],
+   "why": "L’Angleterre a battu l’Allemagne de l’Ouest 4-2 après prolongation."
+  },
+  {
+   "q": "Retrouve cinq clubs du Final 8 de la Ligue des champions à Lisbonne en août 2020.",
+   "m": 4,
+   "a": [
+    "Atalanta",
+    "Paris Saint-Germain",
+    "Leipzig",
+    "Atlético de Madrid",
+    "Barcelone",
+    "Bayern Munich",
+    "Manchester City",
+    "Lyon"
+   ]
+  },
+  {
+   "q": "Groningue → PSV Eindhoven → Chelsea → Real Madrid → Bayern Munich → Groningue",
+   "m": 3,
+   "a": [
+    "Arjen Robben"
+   ]
+  },
+  {
+   "q": "Quel ancien défenseur a marqué le but en or français face au Paraguay en 1998 ?",
+   "m": 5,
+   "a": [
+    "Laurent Blanc"
+   ],
+   "options": [
+    "Laurent Blanc",
+    "Marcel Desailly",
+    "Lilian Thuram",
+    "Bixente Lizarazu"
+   ],
+   "why": "Ce but en prolongation a envoyé la France en quarts de finale."
+  },
+  {
+   "q": "Quel gardien italien a remporté l’Euro 2020 en arrêtant le dernier tir anglais de Bukayo Saka ?",
+   "m": 0,
+   "a": [
+    "Gianluigi Donnarumma"
+   ]
+  },
+  {
+   "q": "Quelle nation a remporté la CAN 2019 grâce à un but de Baghdad Bounedjah en finale ?",
+   "m": 5,
+   "a": [
+    "Algérie"
+   ],
+   "options": [
+    "Algérie",
+    "Sénégal",
+    "Maroc",
+    "Égypte"
+   ],
+   "why": "Les Fennecs ont battu le Sénégal 1-0 au Caire."
+  },
+  {
+   "q": "Quel attaquant français a remporté le Ballon d’or 1991 avec Marseille ?",
+   "m": 0,
+   "a": [
+    "Jean-Pierre Papin"
+   ]
+  },
+  {
+   "q": "Dortmund → Bayern Munich → Dortmund → PSV Eindhoven → Eintracht Francfort",
+   "m": 3,
+   "a": [
+    "Mario Götze"
+   ]
+  },
+  {
+   "q": "Qui était le sélectionneur de l’Argentine au Mondial 2022 ?",
+   "m": 5,
+   "a": [
+    "Lionel Scaloni"
+   ],
+   "options": [
+    "Lionel Scaloni",
+    "Diego Simeone",
+    "Marcelo Bielsa",
+    "Mauricio Pochettino"
+   ],
+   "why": "Il avait déjà gagné la Copa América en 2021."
+  },
+  {
+   "q": "Premier League · Cite cinq des dix premiers clubs de 2015-2016.",
+   "m": 1,
+   "a": [
+    "Leicester City",
+    "Arsenal",
+    "Tottenham",
+    "Manchester City",
+    "Manchester United",
+    "Southampton",
+    "West Ham",
+    "Liverpool",
+    "Stoke City",
+    "Chelsea"
+   ]
+  },
+  {
+   "q": "Quel club surnomme-t-on la Vieille Dame en Italie ?",
+   "m": 5,
+   "a": [
+    "Juventus"
+   ],
+   "options": [
+    "Juventus",
+    "Inter Milan",
+    "AS Rome",
+    "Naples"
+   ],
+   "why": "La Vecchia Signora est l’un des surnoms du club turinois."
+  },
+  {
+   "q": "Combien de buts Didier Drogba a-t-il inscrits pour Chelsea en comptant ses deux passages, toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "164"
+   ]
+  },
+  {
+   "q": "Quelle équipe joue à domicile au Parc OL depuis 2016 ?",
+   "m": 5,
+   "a": [
+    "Lyon"
+   ],
+   "options": [
+    "Lyon",
+    "Paris Saint-Germain",
+    "Lens",
+    "Monaco"
+   ],
+   "why": "Le stade se situe à Décines-Charpieu."
+  },
+  {
+   "q": "Benfica → Real Madrid → Manchester United → PSG → Juventus → Benfica",
+   "m": 3,
+   "a": [
+    "Ángel Di María"
+   ]
+  }
+ ],
+ [
+  {
+   "q": "Quel club joue à Stamford Bridge ?",
+   "m": 5,
+   "a": [
+    "Chelsea"
+   ],
+   "options": [
+    "Chelsea",
+    "Arsenal",
+    "Fulham",
+    "West Ham"
+   ],
+   "why": "Le stade se situe dans l’ouest de Londres."
+  },
+  {
+   "q": "Combien de buts Erling Haaland a-t-il marqués pendant sa première saison à Manchester City, toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "52"
+   ]
+  },
+  {
+   "q": "Quel club italien José Mourinho a-t-il mené au triplé en 2010 ?",
+   "m": 0,
+   "a": [
+    "Inter Milan"
+   ]
+  },
+  {
+   "q": "Quel pays s’est imposé à l’Euro 1992 après avoir remplacé la Yougoslavie ?",
+   "m": 5,
+   "a": [
+    "Danemark"
+   ],
+   "options": [
+    "Danemark",
+    "Suède",
+    "Norvège",
+    "Pays-Bas"
+   ],
+   "why": "Les Danois ont battu l’Allemagne 2-0 en finale."
+  },
+  {
+   "q": "River Plate → FC Porto → Atlético de Madrid → Monaco → Manchester United → Chelsea → Monaco",
+   "m": 3,
+   "a": [
+    "Radamel Falcao"
+   ]
+  },
+  {
+   "q": "Quel entraîneur a mené Lille au doublé Coupe de France et championnat en 2011 ?",
+   "m": 5,
+   "a": [
+    "Rudi Garcia"
+   ],
+   "options": [
+    "Rudi Garcia",
+    "Christophe Galtier",
+    "Claude Puel",
+    "Didier Deschamps"
+   ],
+   "why": "Le LOSC a battu le PSG en finale de la Coupe de France."
+  },
+  {
+   "q": "Cite cinq titulaires français au coup d’envoi de la finale du Mondial 2022.",
+   "m": 4,
+   "a": [
+    "Hugo Lloris",
+    "Jules Koundé",
+    "Raphaël Varane",
+    "Dayot Upamecano",
+    "Théo Hernandez",
+    "Aurélien Tchouaméni",
+    "Adrien Rabiot",
+    "Antoine Griezmann",
+    "Ousmane Dembélé",
+    "Olivier Giroud",
+    "Kylian Mbappé"
+   ]
+  },
+  {
+   "q": "Quel club néerlandais a remporté la Ligue des champions en 1995 ?",
+   "m": 5,
+   "a": [
+    "Ajax"
+   ],
+   "options": [
+    "Ajax",
+    "PSV Eindhoven",
+    "Feyenoord",
+    "AZ Alkmaar"
+   ],
+   "why": "Patrick Kluivert a marqué face au Milan AC."
+  },
+  {
+   "q": "Quel gardien allemand jouait pour le Bayern lors du triplé de 2013 ?",
+   "m": 0,
+   "a": [
+    "Manuel Neuer"
+   ]
+  },
+  {
+   "q": "Quel Français a terminé meilleur buteur de la Coupe du monde 1958 ?",
+   "m": 5,
+   "a": [
+    "Just Fontaine"
+   ],
+   "options": [
+    "Just Fontaine",
+    "Raymond Kopa",
+    "Roger Piantoni",
+    "Jean Vincent"
+   ],
+   "why": "Il a inscrit 13 buts en six matchs."
+  },
+  {
+   "q": "Parme → Juventus → PSG → Juventus → Parme",
+   "m": 3,
+   "a": [
+    "Gianluigi Buffon"
+   ]
+  },
+  {
+   "q": "Qui a égalisé de la tête dans le temps additionnel pour le Real en finale de Ligue des champions 2014 ?",
+   "m": 5,
+   "a": [
+    "Sergio Ramos"
+   ],
+   "options": [
+    "Sergio Ramos",
+    "Gareth Bale",
+    "Cristiano Ronaldo",
+    "Karim Benzema"
+   ],
+   "why": "Le Real a ensuite gagné 4-1 après prolongation."
+  },
+  {
+   "q": "Combien de buts Thierry Henry a-t-il inscrits avec Arsenal toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "228"
+   ]
+  },
+  {
+   "q": "Lille → Chelsea → Real Madrid",
+   "m": 3,
+   "a": [
+    "Eden Hazard"
+   ]
+  },
+  {
+   "q": "Quel joueur colombien a terminé meilleur buteur du Mondial 2014 ?",
+   "m": 0,
+   "a": [
+    "James Rodríguez"
+   ]
+  },
+  {
+   "q": "Qui était le capitaine de l’Espagne championne d’Europe en 2024 ?",
+   "m": 5,
+   "a": [
+    "Álvaro Morata"
+   ],
+   "options": [
+    "Álvaro Morata",
+    "Rodri",
+    "Dani Carvajal",
+    "Pedri"
+   ],
+   "why": "Le capitaine a soulevé le trophée à Berlin."
+  },
+  {
+   "q": "Liga · Cite cinq clubs du Top 10 de la saison 2011-2012.",
+   "m": 1,
+   "a": [
+    "Real Madrid",
+    "Barcelone",
+    "Valence",
+    "Málaga",
+    "Atlético de Madrid",
+    "Levante",
+    "Osasuna",
+    "Majorque",
+    "Séville",
+    "Athletic Bilbao"
+   ]
+  },
+  {
+   "q": "Qui a battu le Brésil lors du match décisif du Mondial 1950 surnommé le Maracanazo ?",
+   "m": 5,
+   "a": [
+    "Uruguay"
+   ],
+   "options": [
+    "Uruguay",
+    "Italie",
+    "Allemagne",
+    "Argentine"
+   ],
+   "why": "Le dernier match de la poule finale s’est terminé sur le score de 2-1."
+  },
+  {
+   "q": "Southampton → Tottenham → Real Madrid → Tottenham → Real Madrid → Los Angeles FC",
+   "m": 3,
+   "a": [
+    "Gareth Bale"
+   ]
+  },
+  {
+   "q": "Quel pays a gagné sa première CAN en février 2022, lors de l’édition 2021 ?",
+   "m": 0,
+   "a": [
+    "Sénégal"
+   ]
+  }
+ ],
+ [
+  {
+   "q": "Quelle sélection porte le surnom des Black Stars ?",
+   "m": 5,
+   "a": [
+    "Ghana"
+   ],
+   "options": [
+    "Ghana",
+    "Nigeria",
+    "Cameroun",
+    "Sénégal"
+   ],
+   "why": "Une étoile noire figure au centre du drapeau ghanéen."
+  },
+  {
+   "q": "Quel pays a remporté les éditions 2015 et 2016 de la Copa América face à l’Argentine ?",
+   "m": 0,
+   "a": [
+    "Chili"
+   ]
+  },
+  {
+   "q": "Quel pays a éliminé l’Italie du Mondial 2002 grâce à un but en or d’Ahn Jung-hwan ?",
+   "m": 5,
+   "a": [
+    "Corée du Sud"
+   ],
+   "options": [
+    "Corée du Sud",
+    "Japon",
+    "Turquie",
+    "Mexique"
+   ],
+   "why": "La Corée du Sud a atteint les demi-finales du tournoi."
+  },
+  {
+   "q": "Malmö → Ajax → Juventus → Inter Milan → Barcelone → AC Milan → PSG",
+   "m": 3,
+   "a": [
+    "Zlatan Ibrahimović"
+   ]
+  },
+  {
+   "q": "Quel pays a remporté le premier Euro en 1960 ?",
+   "m": 5,
+   "a": [
+    "URSS"
+   ],
+   "options": [
+    "URSS",
+    "France",
+    "Espagne",
+    "Italie"
+   ],
+   "why": "La finale contre la Yougoslavie s’est jouée à Paris."
+  },
+  {
+   "q": "Quel joueur français a inscrit le premier but du Mondial 1998 pour les Bleus face à l’Afrique du Sud ?",
+   "m": 0,
+   "a": [
+    "Christophe Dugarry"
+   ]
+  },
+  {
+   "q": "Real Sociedad → Liverpool → Real Madrid → Bayern Munich",
+   "m": 3,
+   "a": [
+    "Xabi Alonso"
+   ]
+  },
+  {
+   "q": "Cite cinq clubs champions de Premier League entre sa création en 1992 et la fin de la saison 2023-2024.",
+   "m": 4,
+   "a": [
+    "Manchester United",
+    "Blackburn Rovers",
+    "Arsenal",
+    "Chelsea",
+    "Manchester City",
+    "Leicester City",
+    "Liverpool"
+   ]
+  },
+  {
+   "q": "Combien de buts Zlatan Ibrahimović a-t-il inscrits avec le PSG toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "156"
+   ]
+  },
+  {
+   "q": "Bâle → Chelsea → Fiorentina → AS Rome → Liverpool",
+   "m": 3,
+   "a": [
+    "Mohamed Salah"
+   ]
+  },
+  {
+   "q": "Quel club allemand a perdu la finale de Ligue des champions 2013 contre le Bayern ?",
+   "m": 0,
+   "a": [
+    "Dortmund"
+   ]
+  },
+  {
+   "q": "Quel club français a remporté sept titres de champion consécutifs de 2002 à 2008 ?",
+   "m": 5,
+   "a": [
+    "Lyon"
+   ],
+   "options": [
+    "Lyon",
+    "Paris Saint-Germain",
+    "Marseille",
+    "Monaco"
+   ],
+   "why": "La série a pris fin avec le sacre de Bordeaux en 2009."
+  },
+  {
+   "q": "Combien de buts Karim Benzema a-t-il marqués sous le maillot du Real Madrid toutes compétitions officielles confondues ?",
+   "m": 2,
+   "a": [
+    "354"
+   ]
+  },
+  {
+   "q": "Quel joueur portait le numéro 8 au Barça aux côtés de Xavi et Busquets en 2011 ?",
+   "m": 5,
+   "a": [
+    "Andrés Iniesta"
+   ],
+   "options": [
+    "Andrés Iniesta",
+    "David Villa",
+    "Dani Alves",
+    "Pedro"
+   ],
+   "why": "Le trio était titulaire lors de la finale de Wembley contre Manchester United."
+  },
+  {
+   "q": "Serie A · Cite cinq des dix premiers clubs de la saison 2019-2020.",
+   "m": 1,
+   "a": [
+    "Juventus",
+    "Inter Milan",
+    "Atalanta",
+    "Lazio",
+    "AS Rome",
+    "AC Milan",
+    "Naples",
+    "Sassuolo",
+    "Hellas Vérone",
+    "Fiorentina"
+   ]
+  },
+  {
+   "q": "Quel Français a été élu meilleur jeune joueur du Mondial 2014 ?",
+   "m": 5,
+   "a": [
+    "Paul Pogba"
+   ],
+   "options": [
+    "Paul Pogba",
+    "Raphaël Varane",
+    "Antoine Griezmann",
+    "Lucas Digne"
+   ],
+   "why": "Le milieu français évoluait alors à la Juventus."
+  },
+  {
+   "q": "Monaco → Lille → Lyon → Barcelone → Monaco → Olympiakos",
+   "m": 3,
+   "a": [
+    "Éric Abidal"
+   ]
+  },
+  {
+   "q": "Qui a inscrit le penalty victorieux de Chelsea face au Bayern en finale de Ligue des champions 2012 ?",
+   "m": 5,
+   "a": [
+    "Didier Drogba"
+   ],
+   "options": [
+    "Didier Drogba",
+    "Frank Lampard",
+    "Juan Mata",
+    "Ashley Cole"
+   ],
+   "why": "Il avait aussi égalisé de la tête à la 88ᵉ minute."
+  },
+  {
+   "q": "Qui a inscrit le but de la victoire du Portugal en finale de l’Euro 2016 ?",
+   "m": 0,
+   "a": [
+    "Éder"
+   ]
+  },
+  {
+   "q": "Quel club a remporté la Ligue Europa 2024 contre Leverkusen ?",
+   "m": 5,
+   "a": [
+    "Atalanta"
+   ],
+   "options": [
+    "Atalanta",
+    "AS Rome",
+    "Liverpool",
+    "Benfica"
+   ],
+   "why": "Ademola Lookman a inscrit les trois buts de la finale."
+  }
+ ]
+];
+let seriesId=0;
+function finished(p){return series.filter((_,i)=>p['s'+i]!=null).length}
+function sumSeries(p){return series.reduce((v,_,i)=>v+(p['s'+i]||0),0)}
+function nextSeries(){return series.findIndex((_,i)=>records['s'+i]==null)}
+Object.assign(aliases,{
+'Virgil van Dijk':['van dijk','vvd'],'Alisson Becker':['alisson'],'Ángel Di María':['di maria'],'Ronaldo Nazário':['ronaldo','r9','o fenomeno','ronaldo nazario de lima'],'Kaká':['ricardo kaka'],'Samuel Eto’o':['etoo','eto'],'James Rodríguez':['james'],'Jean-Pierre Papin':['jpp'],'Gianluigi Donnarumma':['gigio','gigio donnarumma'],'Radamel Falcao':['falcao','el tigre'],'Rangers':['glasgow rangers','rangers fc','rangers glasgow'],'Leipzig':['rb leipzig'],'Bordeaux':['girondins','girondins de bordeaux'],'Saint-Étienne':['asse','as saint etienne','st etienne'],'Guingamp':['eag','en avant guingamp'],'Stoke City':['stoke'],'Séville':['sevilla','sevilla fc','seville fc'],'Majorque':['mallorca','rcd mallorca'],'Hellas Vérone':['hellas verona','verone','verona'],'Blackburn Rovers':['blackburn'],'Pays de Galles':['galles','wales'],'Grèce':['greece'],'Sénégal':['senegal'],'Chili':['chile'],'Suisse':['switzerland'],'Russie':['russia'],'Suède':['sweden'],'Croatie':['croatia'],'Belgique':['belgium'],'Islande':['iceland'],'Pologne':['poland'],'Nantes':['fc nantes','fcn'],'Liverpool':['liverpool fc','lfc'],'Arsenal':['arsenal fc'],'Gareth Bale':['bale'],'Hugo Lloris':['lloris'],'Éder':['eder lopes']
+});
+for(let n of ['Leipzig','Bordeaux','Saint-Étienne','Guingamp','Stoke City','Málaga','Levante','Osasuna','Séville','Majorque','Hellas Vérone','Sassuolo','Blackburn Rovers','Southampton','Rangers'])clubs.add(n);
+function playMix(n=nextSeries()){
+ if(!uid||!ready){go(2);return}
+ clearInterval(mixClock);page=3;draw();seriesId=n;pack=series[n];sessionIndex=sessionScore=0;sessionLog=[];showMix()
+}
+function mixTick(){if(page!==3||done)return;let seconds=Math.max(0,Math.ceil((expires-Date.now())/1000));$('countdown').textContent=seconds+' s';if(seconds<=10)$('countdown').className='error';if(!seconds)settle('Temps écoulé',guesses.size)}
+function showMix(){
+ current=pack[sessionIndex];let {m,q,options,k}=current;done=false;guesses=new Set();tried=0;
+ let guide=['Écris ta réponse. Le nom de famille suffit.','Les réponses sont acceptées dans le désordre.','Vise juste ! À 5, 10, 20 ou 30 près, tu gagnes 4, 3, 2 ou 1 point.','Quel joueur reconnais-tu dans cet extrait de carrière ?','Tu as 90 secondes.','Choisis une réponse.'][m];
+ app.innerHTML=`<div class="wrap match"><div class="row"><button class="ghost" onclick="go(0)">← Quitter</button><b>S${seriesId+1} · Question ${sessionIndex+1}/20</b><b class="chip">${sessionScore} pts</b></div>
+ <div class="track">${pack.map((_,i)=>`<i class="${i===sessionIndex?'now':i<sessionIndex?(sessionLog[i].score===5?'win':sessionLog[i].score?'part':'lost'):''}"></i>`).join('')}</div>
+ <div class="box"><div class="row"><span class="tag accent">${m===5?'QCM':formats[m]}</span><b id="countdown"></b></div>
+ <h2>${q.replace('trouve 10 noms sur 11','11 réponses acceptées')}</h2><p>${guide}</p>
+ <div id="mixArea">${m===5?shuffle(options).map((a,i)=>`<button class="answer" onclick="pick(${options.indexOf(a)})"><span>${'ABCD'[i]}</span>${a}</button>`).join(''):`<form class="line" onsubmit="mixInput(event)"><input id="guess" maxlength="70" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Ta réponse" placeholder="${m===2?'Ton estimation':'Ta réponse'}" ${m===2?'inputmode="numeric"':''}><button class="primary">Valider</button></form>`}
+ <div id="mixInfo" role="status">${multi(m)?'0 / 5 · Fin à la 3ᵉ erreur':''}</div>
+ <div id="chips"></div><button class="ghost" onclick="settle('Passée',guesses.size)">${multi(m)?'Terminer ce défi':'Passer la question'} →</button></div><div id="recap" aria-live="polite"></div></div></div>`;
+ scrollTo(0,0);if(m===4){expires=Date.now()+90000;mixClock=setInterval(mixTick,200);mixTick()}
+}
+function pick(i){if(!done)settle(current.options[i],i===0?5:0)}
+function mixInput(e){
+ e.preventDefault();if(done)return;let {a,m}=current,s=$('guess').value.trim(),info=$('mixInfo');
+ if(!norm(s)||m===2&&!/^\d{1,7}$/.test(s)){info.textContent=m===2?'Entre un nombre entier.':'Entre une réponse.';return}
+ if(m===2){let d=Math.abs(Number(s)-Number(a[0]));settle(s,[0,5,10,20,30].filter(v=>d<=v).length);return}
+ let j=matchName(s,a);
+ if(!multi(m)){settle(s,j===0?5:0);return}
+ if(m===4&&Date.now()>=expires){mixTick();return}
+ $('guess').value='';$('guess').focus();
+ if(j===-2){info.textContent='Précise le prénom ou le surnom.';return}
+ if(guesses.has(j)){info.textContent='Déjà trouvé !';return}
+ if(j>=0)guesses.add(j);else tried++;
+ info.textContent=(j<0?'Nom absent · ':'')+guesses.size+' / 5 trouvés · '+tried+' / 3 erreurs';
+ $('chips').innerHTML=[...guesses].map(i=>'<b class="chip">'+a[i]+'</b>').join('');
+ if(guesses.size===5||tried===3)settle(tried===3?'Trois erreurs':'Défi réussi',guesses.size)
+}
+function settle(answer,score){
+ if(done||page!==3)return;done=true;clearInterval(mixClock);
+ const {a,m,q,why}=current;let many=multi(m);
+ sessionScore+=score;
+ let detail=many?('Trouvés · '+([...guesses].map(j=>a[j]).join(', ')||'Aucun')+'<details><summary>Voir toutes les réponses</summary>'+(m===1?'<ol><li>'+a.join('</li><li>')+'</li></ol>':'<p>'+a.join(' · ')+'</p>')+'</details>'):(score===5?'':'Ta réponse · '+esc(answer)+'<br>')+'<strong>'+a[0]+'</strong>'+(why?'<p>'+why+'</p>':'');
+ sessionLog.push({q,score,detail});
+ $('mixArea').hidden=true;$('countdown').textContent='';document.querySelector('.match .chip').textContent=sessionScore+' pts';
+ $('recap').innerHTML=`<div class="resolution ${score===0?'miss':''}"><b>${many?answer:score===5?'Bien joué !':score?'Presque !':'Réponse attendue'} · +${score} / 5</b><div>${detail}</div></div><button class="primary full" onclick="nextMix()">${sessionIndex===19?'Voir mon score':'Question suivante'} →</button>`;$('recap').scrollIntoView({block:'nearest'})
+}
+function nextMix(){if(!done||page!==3)return;
+ if(++sessionIndex<20){showMix();return}
+ page=4;draw();let key='s'+seriesId, improved=sessionScore>(records[key]??-1),upcoming=series.findIndex((_,i)=>i!==seriesId&&records['s'+i]==null);
+ app.innerHTML=`<div class="wrap"><div class="box center"><span class="tag">Session ${seriesId+1} terminée</span><div class="score">${sessionScore}<small> / 100</small></div><h2>${sessionLog.filter(x=>x.score===5).length} / 20 sans faute</h2><p id="saved">${improved?'Nouveau record personnel !':'Ton record · '+records[key]+' / 100'}</p>${upcoming<0?'<button class="primary full" onclick="filter=31;go(1)">Voir le total sur 500 →</button>':'<button class="primary full" onclick="playMix('+upcoming+')">Lancer la session '+(upcoming+1)+' →</button>'}<button class="full" onclick="playMix(seriesId)">Rejouer cette session</button><button class="full" onclick="filter=32+seriesId;go(1)">Classement de cette session</button><button class="ghost full" onclick="go(0)">Accueil</button></div>
+ <h2 class="section">Ta partie</h2>${sessionLog.map((x,i)=>`<details class="box"><summary><b class="accent">${x.score}/5</b> · ${i+1}. ${x.q.replace('trouve 10 noms sur 11','11 réponses acceptées')}</summary><div class="review">${x.detail}</div></details>`).join('')}</div>`;scrollTo(0,0);if(improved)save(key,sessionScore)
+}
+
+function total(p){return names.reduce((s,_,i)=>s+(p['t'+i]||0),0)+formats.reduce((a,_,m)=>a+(subtotal(p,m)||0),0)}
+function go(n){if(page===3&&n!==3&&!confirm('Quitter la partie en cours ?'))return;clearInterval(clock);clearInterval(mixClock);page=n;draw();scrollTo(0,0)}
+function draw(){
+document.body.classList.toggle('playing',page===3);
+$('nav').innerHTML=['Jouer','Classement','Profil'].map((t,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(['M8 29 32 8 56 29v26H39V37H25v18H8Z',art[1],'M43 18a11 11 0 1 1-22 0 11 11 0 1 1 22 0M9 55q0-19 23-19t23 19Z'][i])} ${t}</button>`).join('');
+$('user').innerHTML='<span class="accent">●</span> '+esc(uid?nick:'Connexion');
+if(page===0)app.innerHTML=`<section class="hero">${ball}<span class="tag">✦ &nbsp; 100 questions inédites</span><h1>5 sessions</h1><p>20 questions par session</p><button class="dark" onclick="${nextSeries()<0?'filter=31;go(1)':'playMix()'}">${nextSeries()<0?'Voir mon classement':'Jouer la session '+(nextSeries()+1)} &nbsp; →</button></section>
+<div class="row section"><h2>Mes sessions</h2><small>${finished(records)} / 5 terminées</small></div>
+<div class="seriesGrid">${series.map((_,n)=>{let r=records['s'+n];return `<button onclick="playMix(${n})" class="seriesCard ${n===nextSeries()?'current':''}" aria-label="Session ${n+1} · ${r==null?'Jouer':r+' sur 100, rejouer'}"><b>0${n+1}</b><span>${r==null?'Jouer':r+'/100'}</span></button>`}).join('')}</div>
+<div class="mstat"><button onclick="filter=31;go(1)">${icon(art[1])}<span><small>Classement</small>${sumSeries(records)} / 500</span><b>→</b></button><button onclick="start(-1)">${icon('M10 14h44v42H10zM10 27h44M21 7v14M43 7v14M23 41l6 6 12-13')}<span><small>Défi du jour</small>10 QCM</span><b>→</b></button></div><div class="row section"><h2>Entraînement</h2><small>110 défis</small></div>
+${modes()}${tab?selection():`
+<div class="grid">${names.map((t,i)=>{let r=records['t'+i];return `<button class="tile" style="--c:${palette[i]}" onclick="start(${i})"><div class="row">${icon(art[i],palette[i],50)}<span class="arrow">→</span></div><strong>${t}</strong><small>${r==null?'10 questions':'Record · '+r+'/10'}</small><div class="bar"><i style="width:${(r||0)*10}%"></i></div></button>`}).join('')}</div>`}<p class="note">${firebaseConfig?(uid?'Records synchronisés avec ton compte.':'Connecte-toi pour participer au classement.'):'Mode local · Scores enregistrés sur cet appareil.'}</p>`;
+if(page===1)ranking();if(page===2)profile()
+}
+function shuffle(a,rng=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(i){if(!uid||!ready){go(2);return}mode=i;let seed=Number(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'}).replaceAll('-',''));let rand=()=>((seed=seed*16807%2147483647)/2147483647);
+round=i<0?shuffle(bank.flat(),rand).slice(0,10):shuffle(bank[i]);points=pos=0;historyList=[];page=3;draw();question()}
+function question(){locked=false;let q=round[pos];app.innerHTML=`<div class="wrap quiz"><div class="row"><button class="ghost" onclick="go(0)">← Quitter</button><b>${names[mode]||'Défi du jour'}</b><span class="accent">${points} / 10</span></div><div class="bar"><i style="width:${(pos+1)*10}%"></i></div><div class="box"><span class="tag accent">Question ${pos+1} / 10</span><h2>${q[0]}</h2>${shuffle([1,2,3,4]).map((v,i)=>`<button class="answer" data-v="${v}" onclick="answer(${v})"><span>${'ABCD'[i]}</span>${q[v]}</button>`).join('')}<div id="feedback" aria-live="polite"></div></div></div>`;scrollTo(0,0)}
+function answer(v){if(locked)return;locked=true;let q=round[pos],ok=v===1;points+=Number(ok);historyList.push([q,v]);document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.dataset.v==1)b.classList.add('good');else if(b.dataset.v==v)b.classList.add('bad')});document.querySelector('.quiz .accent').textContent=points+' / 10';$('feedback').innerHTML=`<p><b class="${ok?'accent':'error'}">${ok?'Bien joué !':'La bonne réponse était '+q[1]+'.'}</b><br>${q[5]}</p><button class="primary full" onclick="next()">${pos===9?'Voir mon score':'Question suivante'} →</button>`;$('feedback').scrollIntoView({block:'nearest'})}
+function next(){if(!locked||page!==3)return;locked=false;if(++pos<10)question();else finish()}
+function finish(){page=4;draw();let key='t'+mode,improved=mode>=0&&points>(records[key]??-1);app.innerHTML=`<div class="wrap"><div class="box center"><span class="tag">${names[mode]||'Défi du jour'}</span><div class="score">${points}/10</div><h2>${points===10?'Sans faute !':points>=7?'Belle victoire !':'Prêt pour la revanche ?'}</h2><p id="saved">${mode<0?'Défi du jour hors classement.':improved?'Nouveau record personnel !':'Ton record reste à '+records[key]+'/10.'}</p><button class="primary full" onclick="start(mode)">Rejouer</button><button class="full" onclick="filter=mode;go(1)">Classement</button><button class="ghost full" onclick="go(0)">Choisir un autre thème</button></div><details class="box"><summary>Revoir mes réponses</summary>${historyList.map(([q,v])=>`<p><b>${q[0]}</b><br>${v===1?'✓':'✗'} ${q[v]}${v===1?'':' → '+q[1]}<br>${q[5]}</p>`).join('')}</details></div>`;scrollTo(0,0);if(improved)save(key,points)}
+async function save(key,value){if(!firebaseConfig){records[key]=value;players=[{id:uid,nick,...records}];try{localStorage.fcBest=JSON.stringify(records)}catch{$('status').textContent='Stockage local indisponible.'}return}
+let ref=F.doc(db,'footclub',uid),name=nick,el=$('saved');el.textContent='Enregistrement…';try{await F.runTransaction(db,async tx=>{let old=(await tx.get(ref)).data()||{};tx.set(ref,{nick:name,[key]:Math.max(value,old[key]||0)},{merge:true})});el.textContent='Record enregistré.'}catch{el.textContent='Échec de la sauvegarde. Vérifie la connexion et les règles Firestore.'}}
+function ranking(){let score=p=>filter===31?(finished(p)?sumSeries(p):undefined):filter===37?p.mix:filter>=32?p['s'+(filter-32)]:filter<0?total(p):filter<6?p['t'+filter]:filter<11?subtotal(p,filter-6):p[groups[filter<21?1:4][(filter-11)%10]],list=players.filter(p=>score(p)!=null).sort((a,b)=>score(b)-score(a));app.innerHTML=`<div class="wrap"><h2 class="section">Classement</h2><select aria-label="Thème" onchange="filter=Number(this.value);ranking()"><option value="31" ${filter===31?'selected':''}>5 sessions · Général</option>${series.map((_,i)=>`<option value="${32+i}" ${filter===32+i?'selected':''}>Session ${i+1}</option>`).join('')}<option value="37" ${filter===37?'selected':''}>Ancien record V3</option>${['Entraînement · Général',...names,...formats,...[1,4].flatMap(m=>extra[m].map((t,i)=>formats[m]+' '+(i+1)+' · '+t.q.split(' · ')[0]))].map((n,i)=>`<option value="${i-1}" ${filter===i-1?'selected':''}>${n}</option>`).join('')}</select><p>${filter===31?'Somme des cinq records sur 500 points.':filter>=32?'Meilleur score sur 100 points.':filter<0?`Somme des records sur ${maxTotal} points. Le défi du jour est hors classement.`:'Meilleurs scores · Les ex æquo partagent leur place.'}</p>${!firebaseConfig?'<p class="accent">Mode local · Seul ton score apparaît ici.</p>':''}<div>${list.map(p=>`<div class="rank row ${p.id===uid?'me':''}"><div class="line"><span class="avatar">${list.findIndex(x=>score(x)===score(p))+1}</span><strong>${esc(p.nick)}${p.id===uid?' (toi)':''}</strong></div><b>${score(p)} pts</b></div>`).join('')||(!uid?'<button onclick="go(2)">Connexion</button>':'<div class="box">Aucun score pour le moment.</div>')}</div><button class="primary full" onclick="go(0)">Jouer</button></div>`}
+function profile(register=false){app.innerHTML=`<div class="wrap"><h2 class="section">${uid?'Mon profil':register?'Créer un compte':'Connexion'}</h2><section class="box">${uid?`<h2>${esc(nick)}</h2><p>Sessions · ${sumSeries(records)} / 500<br>Entraînement · ${total(records)} / ${maxTotal}</p>${firebaseConfig?'<button onclick="A.signOut(auth)">Déconnexion</button>':'<p>Mode local. Le pseudo et les records restent sur cet appareil.</p><form onsubmit="event.preventDefault();nick=this.pseudo.value.trim()||nick;try{localStorage.fcName=nick}catch{};if(players.length)players[0].nick=nick;go(0)"><input name="pseudo" placeholder="Ton pseudo" maxlength="20" required><button class="primary">Enregistrer</button></form>'}`:!ready?'Connexion à Firebase…':`<form onsubmit="login(event,${register})">${register?'<input name="pseudo" required maxlength="20" minlength="2" placeholder="Pseudo public">':''}<input name="mail" required type="email" placeholder="E-mail" autocomplete="email"><input name="pass" required type="password" minlength="6" placeholder="Mot de passe" autocomplete="${register?'new':'current'}-password"><button class="primary full">${register?'Créer mon compte':'Me connecter'}</button><p id="msg" role="status"></p></form><button class="ghost full" onclick="profile(${!register})">${register?'Déjà inscrit ? Connexion':'Créer un compte'}</button>${register?'':'<button class="ghost full" onclick="resetPassword()">Mot de passe oublié ?</button>'}`}</section><p>Les cinq sessions ont chacune 20 questions distinctes. Seul ton meilleur score par session compte pour le total sur 500. En entraînement, tes meilleurs résultats par thème et par liste sont cumulés. Le mode Au plus proche rapporte jusqu’à 5 points par question. Les questions portent sur le football masculin.</p></div>`}
+async function resetPassword(){let email=document.querySelector('[name=mail]').value;try{await A.sendPasswordResetEmail(auth,email);$('msg').textContent='Si ton adresse est inscrite, consulte tes e-mails.'}catch{$('msg').textContent='Vérifie ton adresse e-mail et réessaie.'}}
+let pending='';
+async function login(e,register){e.preventDefault();let f=e.target;pending=f.pseudo?.value.trim()||'';if(register&&pending.length<2){$('msg').textContent='Choisis un pseudo de 2 à 20 caractères.';return}f.querySelector('button').disabled=true;try{let c=await A[register?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](auth,f.mail.value.trim(),f.pass.value);if(register)await A.updateProfile(c.user,{displayName:pending})}catch(err){if($('msg'))$('msg').textContent=err.code==='auth/email-already-in-use'?'Cette adresse est déjà utilisée.':'Connexion impossible. Vérifie tes identifiants et ta connexion.';else $('status').textContent='Pseudo non synchronisé.'}finally{pending='';f.querySelector('button').disabled=false}}
+async function init(){if(!firebaseConfig){loadLocal();draw();return}uid=null;draw();try{let url='https://www.gstatic.com/firebasejs/11.10.0/firebase-';let [core,a,f]=await Promise.all(['app','auth','firestore'].map(x=>import(url+x+'.js')));A=a;F=f;let instance=core.initializeApp(firebaseConfig);db=F.getFirestore(instance);auth=A.getAuth(instance);
+A.onAuthStateChanged(auth,u=>{unsubscribe?.();records={};players=[];ready=true;uid=u?.uid;nick=u?.displayName||pending||'Joueur';$('status').textContent='';clearInterval(clock);clearInterval(mixClock);if(!u){page=2;go(2);return}go(0);
+unsubscribe=F.onSnapshot(F.collection(db,'footclub'),snap=>{players=snap.docs.map(d=>({...d.data(),id:d.id}));records=players.find(p=>p.id===uid)||{};nick=records.nick||nick;draw()},()=>{$('status').textContent='Classement indisponible. Vérifie les règles Firestore.'})})
+}catch{$('status').textContent='Firebase indisponible. Vérifie la configuration et recharge la page.'}}
+init();
+if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></html>
